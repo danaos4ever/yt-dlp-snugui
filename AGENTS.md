@@ -1,0 +1,86 @@
+# AGENTS.md — Arbeitsregeln für KI-Coding-Agenten
+
+Projekt: **yt-dlp-snugui** (Name final, entschieden 2026-12-07) — kleines WinForms-GUI in
+einer einzigen PowerShell-Datei als Frontend für `yt-dlp.exe`. Zielgruppe: Laien —
+Doppelklick genügt, keine Installation.
+
+Struktur: Code im Projekt-Root, Doku in `Docs/`.
+
+## Dokumentation — Lesereihenfolge für Agenten
+
+| Datei | Zweck |
+|---|---|
+| **diese Datei** | Arbeitsregeln (verbindlich für jede Session) |
+| `Docs/PLAN.md` | Roadmap: Features in Nutzer-Priorität, Lernziel des Projekts |
+| `Docs/ARCHITEKTUR.md` | Ist-Zustand, Design-Entscheidungen, Fehlerbilder, Test-Methodik |
+| `Docs/CHANGELOG.md` | Was wurde wann ausgeliefert |
+| `Docs/yt-dlp.README.md` | Referenz: offizielles yt-dlp-README — für Agenten beim Nachschlagen (Optionen, Fehlerbilder); für Endnutzer bewusst keine Lese-Doku |
+
+Regeln in dieser Datei haben Vorrang; Widersprüche gegenüber PLAN.md/ARCHITEKTUR.md
+dem Nutzer melden statt still auflösen.
+
+## Arbeitsweise (eiserne Regeln)
+
+1. **Refinement vor Umsetzung.** Kein Code, bevor der Nutzer das Feature
+   besprochen und freigegeben hat. „Heute nichts umsetzen" ist ein legitimer Modus.
+2. **GUI-Auswirkung immer prüfen.** Vor jeder Umsetzung: Wie beeinflusst das Feature
+   das GUI-Aussehen? Neue Layout-Bereiche in ARCHITEKTUR.md nachtragen.
+   Akzeptanzkriterium UI: *Kein GUI-Element darf beim Verkleinern/Overlay verdeckt
+   oder abgeschnitten werden.*
+3. **Eine Datei, keine Abhängigkeiten.** Alles bleibt in `SnugUI.ps1`.
+   Keine externen Module, keine NuGet-Pakete.
+4. **PS 5.1 ist die Zielplattform** (auf dem Nutzerrechner, keine Wahl):
+   - Keine `??`/Ternary-Operatoren, kein `ForEach-Object -Parallel`, kein
+     `ProcessStartInfo.ArgumentList`, kein `-Encoding utf8BOM`-Komfort
+   - `Add-Type -AssemblyName System.Windows.Forms` + `System.Drawing` für GUI
+   - Starter erzwingt STA (`SnugUI.bat`)
+   - **Asynchrones nur im UI-Thread:** Process-Output via `ReadLineAsync` +
+     400-ms-UI-Timer-Pump; UI-Updates nur via `BeginInvoke`. ScriptBlock-Events
+     (`add_OutputDataReceived` etc.) killen PS 5.1 stumm — tabu (ARCHITEKTUR 5/7.2).
+5. **UTF-8 mit BOM.** `.ps1`-Dateien müssen UTF-8 **mit BOM** bleiben, sonst
+   zerfallen deutsche Umlaute (PS 5.1 nimmt sonst ANSI an). Nach jedem Edit prüfen.
+6. **Cookies anfassen wie Gift:** Inhalt von `cookies.txt` wird nie gelesen oder
+   angezeigt — nur das Datei-Alter. Nie in Logs, nie committen.
+7. **Nie nur `android,web` als YouTube-Clients erzwingen** (SABR-Fehlerbild,
+   ARCHITEKTUR 7.1). Robust-Modus-Kette: `android,web,tv,visionos,mweb`.
+
+## Git-Hygiene
+
+- Niemals committen: `cookies.txt`, `bin/` (Fremdbinaries), `SnugUI.log`, echte
+  `SnugUI.json` (Nutzer-Einstellungen). Nur Skript, .bat, MD-Dateien.
+- Kleine, sinnvolle Commits mit Feature-Bezug („Feature 2: Clipboard-Monitoring").
+- `git init`/GitHub folgt dem Qualitätsziel in PLAN.md — Nutzer-Konto erforderlich.
+
+## Tests nach jeder Änderung an `SnugUI.ps1`
+
+Reihenfolge (Details + Befehle in ARCHITEKTUR.md Abschnitt 9):
+
+1. BOM-Check (`efbbbf`)
+2. Syntax-Check via `[System.Management.Automation.PSParser]::Tokenize`
+3. SelfTest: `… -File SnugUI.ps1 -SelfTest` → Exit 0
+4. Bei Prozess-/GUI-Änderungen zusätzlich: GUI-Autotest (Injection-Vorlage,
+   ARCHITEKTUR 9.4). Kleines echtes Testvideo: `https://www.youtube.com/watch?v=i7XdavaN-k8`
+
+## Definition of Done (pro Feature)
+
+- [ ] Code in `SnugUI.ps1` + alle 4 Tests bestanden
+- [ ] `PLAN.md`: Feature als erledigt markiert / Prio-Liste gepflegt
+- [ ] `ARCHITEKTUR.md`: neue Design-Entscheidungen, Layout-Bereiche, Config-Keys,
+      neue Fallstricke nachgetragen
+- [ ] `CHANGELOG.md`: Eintrag unter „Geplant/Unreleased" oder neue Version
+- [ ] Nutzer-Abnahme: echter Download-Test durch den Nutzer (nicht durch den Agenten)
+
+## Session-Workflow
+
+- Session-Start: `Docs/PLAN.md` (Position der Arbeit) und bei Code-Eingriff
+  `Docs/ARCHITEKTUR.md` lesen.
+- Session-Ende: offene Punkte und Erkenntnisse in `Docs/PLAN.md` bzw.
+  `Docs/ARCHITEKTUR.md` festhalten — nie nur im Chatverlauf.
+- Bei Kontextverlust: ARCHITEKTUR.md ist die Wahrheit über den Ist-Zustand,
+  PLAN.md über die Pläne. Nicht aus dem Gesprächsgedächtnis rekonstruieren.
+
+## Lernziel-Hinweis
+
+Dieses Projekt ist zugleich Lernprojekt für die Arbeit mit KI-Coding-Agenten
+(Detail in PLAN.md). Entsprechend gilt: Entscheidungen und Trade-offs
+**erklären** und dem Nutzer zur Freigabe vorlegen, nicht stillbeiseitelegen.

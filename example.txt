@@ -1,0 +1,84 @@
+WICHTIGER Hinweis für das Runterladen von YouTube
+Parameter "--cookies cookies.txt -4"
+
+- Alle Aufrufe enthalten diese beiden Parameter.
+- Der erste "--cookies cookies.txt" is notwendig, um YT zu zeigen, dass der Aufruf kein Bot ist, sondern ein Mensch (dafür die Cookies, die über die Locally Erweiterung im Chrome Browser als im Netscape Format exportiert werden kann ... und auch immer mal wieder gemacht werden muss, um den Cookie zu aktualisieren)
+- Der Parameter "-4" zwingt das Tool, die Verbindung über das alte IPv4 Protokoll aufzubauen, was Youtube dazu zwingt "nicht so streng zu sein" ... falls auch das nicht nutzt, muss ggf. die IP Adresse durch Router Neustart zurück gesetzt werden:
+- zusätzlich DENO runterladen und ins gleiche Verzeichnis legen - zur Not KI fragen wo man die deno.exe findet, wenn diese über die PowerShell installiert wurde
+
+
+
+=== AUDIOSPUR ALS MP3 RUNTERLADEN
+
+# Speichern im gleichen Verzeichnis wie das Tool
+yt-dlp -x --audio-format mp3 --audio-quality 0 --cookies cookies.txt -4 https://www.youtube.com/watch?v=mRsfUm8YpTc
+
+# Speichern in einem Unterverzeichnis mit dem Namen des Channel … Audiodatei trägt ebenfalls den Namen des Channels + - + Titel des Videos
+yt-dlp -x --audio-format mp3 --audio-quality 0 --cookies cookies.txt -4 -o "%(channel)s/%(channel)s - %(title)s.%(ext)s" https://www.youtube.com/watch?v=-vsvHXa2JVU
+
+# wenn der Download vorzeitig abbricht, dann kann folgendes helfen
+# - retries erhöhen
+# - youtube suggerieren, wir wären ein Android Gerät, auch gut könnte "tv" anstelle von "web" sein
+yt-dlp --extractor-args "youtube:player_client=android,web" --retries 50 -x --audio-format mp3 --audio-quality 0 --cookies cookies.txt -4 -o "%(channel)s/%(channel)s - %(title)s.%(ext)s" -a liste.txt
+
+# wir davor, nur dass jedes Kapitel in eine separate Datei gespeichert wird 
+# - alle Kapitel werden als separate MP3 Dateien in einem Unterordnet mit dem Namen des Videos abgelegt
+yt-dlp --extractor-args "youtube:player_client=android,web" --retries 50 -x --audio-format mp3 --audio-quality 0 --cookies cookies.txt -4 --split-chapters -o "chapter:%(title)s/%(section_number)02d - %(section_title)s.%(ext)s" "https://www.youtube.com/watch?v=m_0qToyQXbw"
+
+
+=== MEHRERE LINKS GLEICHZEITIG RUNTERLADEN ===
+
+# Lädt alle Links aus einer Datei links.txt herunter und konvertiert diese in das MP3 Format
+yt-dlp -x --audio-format mp3 --audio-quality 0 --cookies cookies.txt -4 -a links.txt
+
+# Lädt alle Links aus einer Datei in einen neuen Ordner mit dem Namen "Downloads_20260611" herunter und konvertiert diese in das MP3 Format
+yt-dlp -x --audio-format mp3 --audio-quality 0 --cookies cookies.txt -4 -o "Downloads_%(autodate)s/%(title)s.%(ext)s" -a links.txt
+
+
+
+=== KOMPLETTE PLAYLISTS HERUNTER LADEN ===
+
+# Lädt alle Links aus einer Playlist in einen neuen Ordner mit selbigen Namen herunter und konvertiert diese in das MP3 Format
+yt-dlp -x --audio-format mp3 --audio-quality 0 --cookies cookies.txt -4 -o "%(playlist)s/%(title)s.%(ext)s" "https://www.youtube.com/playlist?list=PLiJey_76CkNRu-K9eAfpYQgD9HuC25_v8"
+
+# Lädt alle Links aus einer Playlist in einen neuen Ordner mit dem Namen des Kanals + der Name der Playlist herunter und konvertiert diese in das MP3 Format - die Dateien enthalten die Nummer in der Playlist für die korrekte Reihenfolge
+yt-dlp --extractor-args "youtube:player_client=android,web" --retries 50 -x --audio-format mp3 --audio-quality 0 --cookies cookies.txt -4 -o "%(channel)s - %(playlist)s/%(playlist_index)02d %(title)s.%(ext)s" "https://www.youtube.com/playlist?list=PLi4OplF1xLPdFZXtByskKr1qm9NfT7UDP"
+
+
+
+=== NUR TEILE EINER AUDIOSPUR EINES VIDEOS RUNTERLADEN ===
+
+# Lädt nur die ersten 5 Sekunden der Audiospur des Videos herunter und konvertiert diese in das WAV Format
+yt-dlp -x --audio-format wav --audio-quality 0 --cookies cookies.txt -4 --download-sections "*01:15-01:23" https://www.youtube.com/watch?v=y5kllN0U7nY
+
+yt-dlp -x --audio-format wav --audio-quality 0 --cookies cookies.txt -4 --download-sections "*00:00-00:15" https://www.youtube.com/watch?v=6SCT4vqfLDM
+
+yt-dlp -x --audio-format wav --audio-quality 0 --cookies cookies.txt -4 --download-sections "*00:00-00:05" https://www.youtube.com/watch?v=6BvnfE5kfGE
+
+
+=== VIDEO RUNTERLADEN ===
+
+yt-dlp --recode-video mp4 --cookies cookies.txt -4 https://www.youtube.com/watch?v=F-0KlTq9bYU
+
+
+# ldädt ein Video in Max 480p herunter
+yt-dlp --recode-video mp4 -S "res:480" --cookies cookies.txt -4 https://www.youtube.com/watch?v=F-0KlTq9bYU
+
+# ldädt ein Video in Max 480p herunter und weißt ffmpeg an, das Video stärker zu Kompremieren, der crf Wert liegt dabei zwischen 0 (beste quali) und 51 (schlechteste Quali)
+yt-dlp --recode-video mp4 -S "res:480" --postprocessor-args "VideoConvertor:-crf 30" --cookies cookies.txt -4 https://www.youtube.com/watch?v=F-0KlTq9bYU
+
+
+
+
+
+yt-dlp --download-sections "*01:30-03:45" -S "width:700" "https://www.youtube.com/watch?v=pu8Y73Pxc2k"
+
+
+# Lädt nur einen Teil eines Videos in einer Auflösung von etwas 700px x *** herunter
+yt-dlp --cookies cookies.txt -4 --extractor-args "youtube:player_client=android,web"  --download-sections "*02:49:20-02:49:50" --force-keyframes-at-cuts -S "width:700" --merge-output-format mp4 "https://www.youtube.com/watch?v=pu8Y73Pxc2k"
+
+
+
+
+
+

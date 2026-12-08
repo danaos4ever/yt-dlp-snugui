@@ -1,0 +1,14 @@
+# Nutzerspezifische / geheime Dateien — niemals committen
+cookies.txt
+
+# Fremdbinaries (yt-dlp, ffmpeg, ffprobe, deno) — zu groß für Git,
+# werden per Feature 5 (Auto-Download) bzw. manuell bezogen
+bin/
+
+# Laufzeitdaten
+Downloads/
+*.log
+
+# Persönliche Einstellungen (lokale Absolute Pfade) — im Repo nur
+# SnugUI.example.json mit Beispielpfaden
+SnugUI.json
