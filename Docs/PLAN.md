@@ -741,26 +741,6 @@ Restpunkte aus der Migration:
   (erwartet: frische Config wird mit korrigierten Pfaden gelesen, Downloads
   landen in `yt-dlp-snugui\Downloads\…`)
 
-**GitHub-Schritte (der eigentliche nächste Schritt):**
-- [x] Repo-Name final: **`yt-dlp-snugui`** (entschieden 2026-12-07; Prüfung auf
-  GitHub ergab keine Namenskollisionen)
-- [ ] GitHub-Konto vorhanden/anlegen
-- [ ] `.gitignore` anlegen (siehe Vorschlag oben)
-- [ ] `git init` + erster Commit mit der sauberen Struktur
-- [ ] Remote anlegen (`git remote add origin …`) + `git push` —Repo **privat**
-  zum Start, später ggf. öffentlich für Community-Beiträge
-- [ ] Danach Kimi-Session mit neuem Pfad/Klon neu starten — die `AGENTS.md`
-  wird dann automatisch geladen und übergibt das Projektwissen
-
-**Wichtig:** Der Umbau muss NICHT innerhalb einer Session passieren. Das Projektwissen
-liegt vollständig in den `.md`-Dateien (AGENTS.md, PLAN.md, ARCHITEKTUR.md,
-CHANGELOG.md) — jede KI, die das Verzeichnis ausliest, findet den Zustand und die
-Roadmap wieder. Das ist ein zentrales Learning dieses Projekts.
-
-**Aufwand:** XS für lokales `git init` + `.gitignore` + erster Commit;
-S für das `setup.ps1`-Binary-Download-Skript; XS für den Verzeichnis-Umbau
-(vom Nutzer manuell, ~15 Minuten)
-
 ---
 
 ## Architektur-Vorbereitung für v2

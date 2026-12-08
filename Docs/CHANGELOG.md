@@ -6,6 +6,12 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- **GitHub-Anbindung** (09.12.2026): Repo `danaos4ever/yt-dlp-snugui` verbunden,
+  `.gitignore` angelegt (`cookies.txt`, `bin/`, `Downloads/`, `*.log`,
+  `SnugUI.json`), erster Commit gepusht. SSH-Zugriff via neuem Ed25519-Key
+
 ### Geändert
 
 - **Projekt final benannt: `yt-dlp-snugui`** (entschieden 2026-12-07)
