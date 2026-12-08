@@ -72,6 +72,18 @@ Reihenfolge (Details + Befehle in ARCHITEKTUR.md Abschnitt 9):
       PLAN-Aufgabe**, auch wenn kein Code geändert wurde (z.B. GitHub-Anbindung)
 - [ ] Nutzer-Abnahme: echter Download-Test durch den Nutzer (nicht durch den Agenten)
 
+## Release-Prozess (CHANGELOG)
+
+- Alles zwischen den Releases sammelt sich unter `## [Unreleased]` in
+  `Docs/CHANGELOG.md` — jede erledigte PLAN-Aufgabe bekommt dort einen Eintrag
+  (siehe Definition of Done)
+- Bei einem Release (vom Nutzer angestoßen): Unreleased-Block wird zur
+  neuen Version (`## [x.y.z] - Datum`), die gesammelten Punkte werden dort zu
+  einer zusammenhängenden Versions-Beschreibung verdichtet; darunter steht
+  wieder ein leerer `## [Unreleased]`-Block für die nächste Runde
+- Versionierung nach SemVer; kleine Docs-/Repo-Änderungen müssen kein Release
+  auslösen, aber im Unreleased-Block dokumentiert sein
+
 ## Session-Workflow
 
 - Session-Start: `Docs/PLAN.md` (Position der Arbeit) und bei Code-Eingriff
