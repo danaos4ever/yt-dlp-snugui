@@ -77,10 +77,17 @@ Reihenfolge (Details + Befehle in ARCHITEKTUR.md Abschnitt 9):
 - Alles zwischen den Releases sammelt sich unter `## [Unreleased]` in
   `Docs/CHANGELOG.md` — jede erledigte PLAN-Aufgabe bekommt dort einen Eintrag
   (siehe Definition of Done)
-- Bei einem Release (vom Nutzer angestoßen): Unreleased-Block wird zur
-  neuen Version (`## [x.y.z] - Datum`), die gesammelten Punkte werden dort zu
-  einer zusammenhängenden Versions-Beschreibung verdichtet; darunter steht
-  wieder ein leerer `## [Unreleased]`-Block für die nächste Runde
+- **Releases macht der Nutzer, nicht der Agent:** Ein Release wird NICHT nach
+  jeder Session gemacht, sondern erst nach mehreren Features/Fixes — und nur
+  wenn der Nutzer es explizit freigibt bzw. „beauftragt". Der Agent schlägt
+  höchstens vor, führt aber nie eigenständig einen Release durch
+- Ein „Release" ist bei diesem Projekt eine **Papier-Handlung** (CHANGELOG-
+  Versionseintrag + ggf. Git-Tag) — es wird kein Binary gebaut, kein Installer
+  erzeugt; ausgeliefert wird über das Repo selbst
+- Bei einem Release: Unreleased-Block wird zur neuen Version
+  (`## [x.y.z] - Datum`), die gesammelten Punkte werden dort zu einer
+  zusammenhängenden Versions-Beschreibung verdichtet; darunter steht wieder
+  ein leerer `## [Unreleased]`-Block für die nächste Runde
 - Versionierung nach SemVer; kleine Docs-/Repo-Änderungen müssen kein Release
   auslösen, aber im Unreleased-Block dokumentiert sein
 
