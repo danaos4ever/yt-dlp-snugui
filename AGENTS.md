@@ -16,7 +16,7 @@ Struktur: Code im Projekt-Root, Doku in `Docs/`.
 | `Docs/CHANGELOG.md` | Was wurde wann ausgeliefert |
 | `Docs/yt-dlp.README.md` | Referenz: offizielles yt-dlp-README — für Agenten beim Nachschlagen (Optionen, Fehlerbilder); für Endnutzer bewusst keine Lese-Doku |
 
-Regeln in dieser Datei haben Vorrang; Widersprüche gegenüber PLAN.md/ARCHITEKTUR.md
+Regeln in dieser Datei haben Vorrang; Widersprüche gegenüber `Docs/PLAN.md`/`Docs/ARCHITEKTUR.md`
 dem Nutzer melden statt still auflösen.
 
 ## Arbeitsweise (eiserne Regeln)
@@ -24,7 +24,7 @@ dem Nutzer melden statt still auflösen.
 1. **Refinement vor Umsetzung.** Kein Code, bevor der Nutzer das Feature
    besprochen und freigegeben hat. „Heute nichts umsetzen" ist ein legitimer Modus.
 2. **GUI-Auswirkung immer prüfen.** Vor jeder Umsetzung: Wie beeinflusst das Feature
-   das GUI-Aussehen? Neue Layout-Bereiche in ARCHITEKTUR.md nachtragen.
+   das GUI-Aussehen? Neue Layout-Bereiche in `Docs/ARCHITEKTUR.md` nachtragen.
    Akzeptanzkriterium UI: *Kein GUI-Element darf beim Verkleinern/Overlay verdeckt
    oder abgeschnitten werden.*
 3. **Eine Datei, keine Abhängigkeiten.** Alles bleibt in `SnugUI.ps1`.
@@ -57,7 +57,7 @@ dem Nutzer melden statt still auflösen.
 
 ## Tests nach jeder Änderung an `SnugUI.ps1`
 
-Reihenfolge (Details + Befehle in ARCHITEKTUR.md Abschnitt 9):
+Reihenfolge (Details + Befehle in `Docs/ARCHITEKTUR.md` Abschnitt 9):
 
 1. BOM-Check (`efbbbf`)
 2. Syntax-Check via `[System.Management.Automation.PSParser]::Tokenize`
@@ -65,7 +65,7 @@ Reihenfolge (Details + Befehle in ARCHITEKTUR.md Abschnitt 9):
 4. Bei Prozess-/GUI-Änderungen zusätzlich: GUI-Autotest (Injection-Vorlage,
    ARCHITEKTUR 9.4). Kleines echtes Testvideo: `https://www.youtube.com/watch?v=i7XdavaN-k8`
 
-### Test-Pflichten für den Entwicklungsprozess (PLAN.md Feature 1)
+### Test-Pflichten für den Entwicklungsprozess (`Docs/PLAN.md` Feature 1)
 
 - Sobald die Test-Infrastruktur vorhanden ist (`tests\Run-All.ps1`), muss sie
   **nach jeder Code-Änderung grün** sein — erst dann darf committet werden
@@ -112,11 +112,11 @@ Reihenfolge (Details + Befehle in ARCHITEKTUR.md Abschnitt 9):
   `Docs/ARCHITEKTUR.md` lesen.
 - Session-Ende: offene Punkte und Erkenntnisse in `Docs/PLAN.md` bzw.
   `Docs/ARCHITEKTUR.md` festhalten — nie nur im Chatverlauf.
-- Bei Kontextverlust: ARCHITEKTUR.md ist die Wahrheit über den Ist-Zustand,
-  PLAN.md über die Pläne. Nicht aus dem Gesprächsgedächtnis rekonstruieren.
+- Bei Kontextverlust: `Docs/ARCHITEKTUR.md` ist die Wahrheit über den Ist-Zustand,
+  `Docs/PLAN.md` über die Pläne. Nicht aus dem Gesprächsgedächtnis rekonstruieren.
 
 ## Lernziel-Hinweis
 
 Dieses Projekt ist zugleich Lernprojekt für die Arbeit mit KI-Coding-Agenten
-(Detail in PLAN.md). Entsprechend gilt: Entscheidungen und Trade-offs
+(Detail in `Docs/PLAN.md`). Entsprechend gilt: Entscheidungen und Trade-offs
 **erklären** und dem Nutzer zur Freigabe vorlegen, nicht stillbeiseitelegen.
