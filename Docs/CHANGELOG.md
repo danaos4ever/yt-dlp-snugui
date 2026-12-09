@@ -52,6 +52,8 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 - Bessere Fehlerdialoge, Windows-Toast-Benachrichtigungen
 - Drag & Drop, weitere Audioformate, Dark Mode, Einstellungs-Dialog,
   i18n, parallele Downloads, Metadaten-Export, Download-Verlauf
+- Beispiel-Config-Datei (`SnugUI.example.json`) — bewusst erst später, wenn
+  die meisten Config-Keys feststehen (PLAN.md Feature 16)
 
 ## [1.0.0] — 2026-12-06
 

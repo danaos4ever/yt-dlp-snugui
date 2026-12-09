@@ -438,7 +438,7 @@ minimieren oder auslenken und wird benachrichtigt, wenn alles fertig ist.
   - Alle Werte in `SnugUI.json` (wird beim ersten Start geschrieben)
   - Begründung: Der Nutzer soll sich nicht durch 20 Checkboxen hangeln müssen.
     Eine **GUI-Konfiguration** (Menüpunkt → klassischer Windows-Einstellungsdialog,
-    alle Config-Werte gesammelt) ist als eigene Feature-Idee notiert → Feature 15
+    alle Config-Werte gesammelt) ist als eigene Feature-Idee notiert → Feature 17
 
 **Technik (Reihenfolge = Präferenz):**
 1. **Echte Windows-Toasts via WinRT** (`Windows.UI.Notifications.ToastNotificationManager`,
@@ -510,7 +510,34 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 16. Einstellungs-Dialog (GUI-Konfiguration) ⭐⭐
+### 16. Beispiel-Config-Datei (`SnugUI.example.json`) ⭐⭐
+
+**Idee:** Eine Beispieldatei mit allen bekannten Config-Keys und
+Platzhalter-Pfaden (statt echter Nutzer-Pfade) — für Menschen, die das Repo
+nutzen und sehen wollen, welche Einstellungen es gibt.
+
+**Timing — bewusst später:** Die Datei wird **erst erzeugt, wenn viele
+Einstellungen bereits fest stehen** (grob: nach dem Einstellungs-Dialog und
+den meisten Config-bringenden Features). Bis dahin experimentieren wir mit den
+Keys herum; eine frühe Beispieldatei müsste bei jedem neuen Key von Hand
+nachgezogen werden — unnötiger Re-Work.
+
+**Technik/Regeln:**
+- Wird **nie zur Laufzeit** erzeugt oder überschrieben — die echte
+  `SnugUI.json` bleibt unberührt; die Beispiel-Datei ist reines Repo-Material
+- Manuell neben den Features mitgepflegt (neuer Key → auch Beispiel-Datei),
+  oder am Ende der Config-Phase einmalig aus der echten Config generiert
+  (Pfade durch Platzhalter ersetzen)
+- Gehört **ins Repo** (im Gegensatz zur echten `SnugUI.json`, siehe
+  `.gitignore`); die `.gitignore` schließt weiterhin nur `SnugUI.json` aus
+
+**Nutzen:** Schnelle Orientierung für Neueinsteiger; die Beispieldatei
+dokumentiert die Config-Keys mit, ohne dass jemand die JSON-Struktur aus dem
+Code rekonstruieren muss
+
+---
+
+### 17. Einstellungs-Dialog (GUI-Konfiguration) ⭐⭐
 
 **Problem:** Neue Features (Clipboard, Toasts, Schnell-Download, …) bringen immer
 mehr Config-Werte mit sich. Aktuell liegen alle in `SnugUI.json` —
@@ -540,7 +567,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 17. Mehrsprachigkeit (i18n) ⭐⭐
+### 18. Mehrsprachigkeit (i18n) ⭐⭐
 
 **Features:**
 - Aktuell: Nur Deutsch
@@ -562,7 +589,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 18. Parallele Downloads ⭐ (niedrigste Priorität)
+### 19. Parallele Downloads ⭐ (niedrigste Priorität)
 
 **Status:** Bewusst später, da höheres Bot-Detection-Risiko bei YouTube
 
@@ -580,7 +607,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 19. Erweiterter Metadaten-Export ⭐ (Use-Case unklar)
+### 20. Erweiterter Metadaten-Export ⭐ (Use-Case unklar)
 
 **Features:**
 - `--write-info-json` — Metadaten als `.info.json` speichern
@@ -595,7 +622,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 20. Download-Verlauf / Archiv ⭐ (nur zur Übersicht)
+### 21. Download-Verlauf / Archiv ⭐ (nur zur Übersicht)
 
 **Features:**
 - **Nicht** zum Verhindern von Duplikaten (yt-dlp macht das selbst via `--download-archive`)
