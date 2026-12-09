@@ -83,7 +83,7 @@ Reihenfolge (Details + Befehle in ARCHITEKTUR.md Abschnitt 9):
       bleibt kurz und aktuell;Historisches gehört ins CHANGELOG)
 - [ ] `ARCHITEKTUR.md`: neue Design-Entscheidungen, Layout-Bereiche, Config-Keys,
       neue Fallstricke nachgetragen
-- [ ] `CHANGELOG.md`: Eintrag unter „Unreleased" — **Pflicht bei jeder erledigten
+- [ ] `Docs/CHANGELOG.md`: Eintrag unter „Unreleased" — **Pflicht bei jeder erledigten
       PLAN-Aufgabe**, auch wenn kein Code geändert wurde (z.B. GitHub-Anbindung)
 - [ ] Nutzer-Abnahme: echter Download-Test durch den Nutzer (nicht durch den Agenten)
 
