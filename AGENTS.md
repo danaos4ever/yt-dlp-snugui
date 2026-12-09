@@ -79,9 +79,9 @@ Reihenfolge (Details + Befehle in ARCHITEKTUR.md Abschnitt 9):
 ## Definition of Done (pro Feature)
 
 - [ ] Code in `SnugUI.ps1` + alle 4 Tests bestanden
-- [ ] `PLAN.md`: erledigte Aufgabe **entfernen** (nicht nur abhaken — die Checkliste
+- [ ] `Docs/PLAN.md`: erledigte Aufgabe **entfernen** (nicht nur abhaken — die Checkliste
       bleibt kurz und aktuell;Historisches gehört ins CHANGELOG)
-- [ ] `ARCHITEKTUR.md`: neue Design-Entscheidungen, Layout-Bereiche, Config-Keys,
+- [ ] `Docs/ARCHITEKTUR.md`: neue Design-Entscheidungen, Layout-Bereiche, Config-Keys,
       neue Fallstricke nachgetragen
 - [ ] `Docs/CHANGELOG.md`: Eintrag unter „Unreleased" — **Pflicht bei jeder erledigten
       PLAN-Aufgabe**, auch wenn kein Code geändert wurde (z.B. GitHub-Anbindung)
