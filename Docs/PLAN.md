@@ -2,7 +2,8 @@
 
 Stand: 2026-12-08 · **MVP abgeschlossen & vom Nutzer abgenommen** (alle Tests bestanden)
 
-> **➡️ Nächster Schritt: Feature 1 — UI-Überarbeitung & Layout-Definition**
+> **➡️ Nächster Schritt: Feature 1 — Test-Infrastruktur (Fundament)**,
+> danach Feature 2 — UI-Überarbeitung & Layout-Definition
 > (GitHub-Anbindung, Verzeichnis-Umbau und Abnahmetest sind erledigt).
 
 > **Projektname (FINAL, entschieden 2026-12-07): `yt-dlp-snugui`** ✅
@@ -17,7 +18,7 @@ Stand: 2026-12-08 · **MVP abgeschlossen & vom Nutzer abgenommen** (alle Tests b
 > **Programm-Dateien (umbenannt 2026-12-08):** einheitliche Kurzbezeichnung
 > `SnugUI` — `SnugUI.ps1`, `SnugUI.bat`, `SnugUI.json`, `SnugUI.log`.
 > Repo-/Ordnername bleibt der längere `yt-dlp-snugui`. Der Fenstertitel im
-> Skript („yt-dlp Download-GUI") kommt erst mit der UI-Überarbeitung (Feature 1).
+> Skript („yt-dlp Download-GUI") kommt erst mit der UI-Überarbeitung (Feature 2).
 
 > Architektur, Ist-Zustand und die Erkenntnisse aus der Umsetzung (inkl. der beiden
 > Fehlerbilder SABR-Formatfehler und PS-5.1-Crash) stehen in **`ARCHITEKTUR.md`** —
@@ -49,7 +50,68 @@ soll sich an die **ARCHITEKTUR.md** halten — insbesondere an die GUI-Layout-De
 
 ---
 
-### 1. UI-Überarbeitung & Layout-Definition ⭐⭐⭐⭐⭐
+### 1. Test-Infrastruktur & Test-Richtlinien (Fundament) ⭐⭐⭐⭐⭐
+
+**Status:** MUSS VOR den UI-Anpassungen stehen — Stabilitäts-Fundament für alle
+weiteren Features
+
+**Warum zuerst:** Das Projekt wird über viele Sessions hinweg (teils KI-gestützt)
+weiterentwickelt. Ohne Tests kann jede Änderung unabsichtlich kaputt machen, was
+vorher lief — besonders kritisch, wenn die KI Code aus früheren Sessions nicht
+mehr im Kontext hat. Die Tests sind damit nicht „nice to have", sondern die
+Voraussetzung dafür, dass überhaupt sicher iteriert werden kann.
+
+**Grundvoraussetzung — testbare Architektur:**
+- Kernlogik von WinForms **entkoppeln**: reine Funktionen (Argument-Builder,
+  Config-Lesen/Schreiben, URL-Erkennung, Namens-Templates) müssen ohne GUI testbar sein
+- Aktueller Gegenpunkt: `New-YtDlpArguments` in `SnugUI.ps1` ist bereits eine
+  gute Ausgangsbasis — sie ist nur noch auszulagern/entkoppeln
+
+**Was getestet wird (Kandidaten, PS-5.1-kompatibel):**
+
+| Bereich | Testidee |
+|---|---|
+| `New-YtDlpArguments` | Für jeden Modus (Audio/Video/später Playlist/Clips) die erwarteten Argumente prüfen |
+| Config | Schreiben → Lesen → Round-Trip; fehlende Keys → Defaults |
+| URL-Erkennung | Gültige/ungültige URLs (Basis für Clipboard-Monitoring + Drag&Drop) |
+| Namens-Templates | Presets („einfach" etc.) → erwarteter Dateiname |
+| Cookie-Warnung | Schwellwert `cookieWarnDays` → Warn-Stufen |
+| yt-dlp-Integration (optional, Netzwerk) | `--simulate`-Dry-Run gegen bekannte URL — prüfen, dass der Aufruf durchgeht |
+
+**Test-Framework — zwei Optionen (Entscheidung bei Umsetzung mit Nutzer):**
+1. **Schlanker Eigen-Harness** (`tests\Run-All.ps1` + eigene `Assert`-Funktionen)
+   — **Empfehlung:** keine externe Abhängigkeit (passt zur „Eine Datei, keine
+   Abhängigkeiten"-Regel und zum Laien-Doppelklick-Anspruch), wenig Overhead
+2. **Pester** (Standard für PowerShell-Tests, `Invoke-Pester`) — etabliert und
+   mächtig, läuft offline, bringt aber eine Modul-Abhängigkeit mit
+
+**Struktur:**
+```
+yt-dlp-snugui\
+├── tests\
+│   ├── Run-All.ps1              ← ein Befehl, alle Tests
+│   ├── Test-YtDlpArguments.ps1
+│   ├── Test-Config.ps1
+│   └── ...
+```
+
+**Prozess-Regeln (in AGENTS.md verankert):**
+- **Nach jeder Code-Änderung:** `tests\Run-All.ps1` ausführen — muss grün sein,
+  erst dann darf committet werden
+- **Jedes neue Feature** bekommt Tests für seine Kernlogik mitgeliefert;
+  bei Änderungen an Kernlogik werden die passenden Tests mitangepasst
+- **UI-Verhalten** (Layout, keine verdeckten Elemente, Mindestgröße) ist in PS 5.1
+  schwer zu automatisieren → **manuelle Checkliste** als Ergänzung:
+  `tests\UI-Checkliste.md` (Fenster verkleinern/maximieren, alle Buttons sichtbar, …
+  — inkl. Akzeptanzkriterium aus Feature 2)
+- Tests sind **Doku**: sie zeigen jeder künftigen Session (Mensch oder KI), welches
+  Verhalten garantiert ist
+
+**Aufwand:** XS–S für den Anfang (2–3 Testdateien + Runner); wächst mit den Features
+
+---
+
+### 2. UI-Überarbeitung & Layout-Definition ⭐⭐⭐⭐⭐
 
 **Status:** GRUNDLEGEND für alle weiteren Features
 
@@ -84,7 +146,7 @@ soll sich an die **ARCHITEKTUR.md** halten — insbesondere an die GUI-Layout-De
 
 ---
 
-### 2. Clipboard-Monitoring ⭐⭐⭐⭐⭐
+### 3. Clipboard-Monitoring ⭐⭐⭐⭐⭐
 
 **Status:** Hohe Priorität — verbessert den Workflow erheblich
 
@@ -126,7 +188,7 @@ soll sich an die **ARCHITEKTUR.md** halten — insbesondere an die GUI-Layout-De
 **Wichtige UX-Überlegungen:**
 - ✅ **`?t=`-Parameter auswerten:** Enthält die Clipboard-URL eine YouTube-Zeitmarke
   (`?t=442`), wird sie beim Übernehmen automatisch als Clip-Startzeit („von")
-  übernommen — Details in Feature 7 (Clips / Zeitbereiche)
+  übernommen — Details in Feature 8 (Clips / Zeitbereiche)
 - ✅ **Nicht automatisch zur Queue hinzufügen** — Nutzer behält Kontrolle
 - ✅ URL landet **oben im Textfeld** — kann noch bearbeitet/gelöscht werden
 - ✅ Dialog ist **modal** — Fokus auf die Entscheidung
@@ -141,7 +203,7 @@ soll sich an die **ARCHITEKTUR.md** halten — insbesondere an die GUI-Layout-De
 
 ---
 
-### 3. Schnell-Download (Quick Download) ⭐⭐⭐⭐⭐
+### 4. Schnell-Download (Quick Download) ⭐⭐⭐⭐⭐
 
 **Status:** Essentiell für geschmeidiges Arbeiten mit dem Tool
 
@@ -204,7 +266,7 @@ Aktueller Workflow für **eine einzelne Datei:**
 
 ---
 
-### 4. Thumbnail-Optionen ⭐⭐⭐⭐
+### 5. Thumbnail-Optionen ⭐⭐⭐⭐
 
 **Features:**
 - `--write-thumbnail` — Thumbnail als separate Bilddatei speichern
@@ -219,7 +281,7 @@ Aktueller Workflow für **eine einzelne Datei:**
 
 ---
 
-### 5. Binary-Check & Auto-Download beim Start ⭐⭐⭐⭐
+### 6. Binary-Check & Auto-Download beim Start ⭐⭐⭐⭐
 
 **Problem:** Das PowerShell-Skript ist nur die „Fassade" — die eigentliche Arbeit
 macht `yt-dlp.exe` plus die Helper (`ffmpeg.exe`, `ffprobe.exe`, `deno.exe`).
@@ -256,7 +318,7 @@ bekommen?" nicht selbsterklärend.
 - **Zips entpacken** (ffmpeg/deno kommen als .zip): `Expand-Archive` (in 5.1 verfügbar)
 
 **Verknüpfung zu anderen Features:**
-- **Feature 10 (yt-dlp Self-Update):** gleiche Start-Prüfstelle und Infrastruktur
+- **Feature 11 (yt-dlp Self-Update):** gleiche Start-Prüfstelle und Infrastruktur
   (Download + Fortschritt) — einmal bauen, doppelt nutzen
 - **Git-Qualitätsziel:** weil die Binaries nicht ins Repo gehören, ist genau dieser
   Auto-Download der „Setup"-Ersatz — kein separates `setup.ps1` nötig
@@ -273,7 +335,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
 
 ---
 
-### 6. Kontextmenü (Rechtsklick auf Queue-Einträge) ⭐⭐⭐⭐
+### 7. Kontextmenü (Rechtsklick auf Queue-Einträge) ⭐⭐⭐⭐
 
 **Features:**
 - `URL kopieren`
@@ -290,7 +352,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
 
 ---
 
-### 7. Clips / Zeitbereiche ⭐⭐⭐⭐
+### 8. Clips / Zeitbereiche ⭐⭐⭐⭐
 
 **Features:**
 - Download von Zeitbereichen statt ganzer Dateien
@@ -308,7 +370,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
   - Kurz-Links: `https://youtu.be/XXXX?t=442`
   - Watch-URLs (auch als Teil einer Playlist): `...&t=442` — der `t`-Parameter
     steht immer, egal ob additional Parameters wie `list=` dabei sind
-- **Regel:** Beim Einfügen einer Clipboard-URL (Feature 2) wird `t=<Sekunden>`
+- **Regel:** Beim Einfügen einer Clipboard-URL (Feature 3) wird `t=<Sekunden>`
   geparst und **automatisch als Startzeit („von") besetzt**; die Clip-Checkbox
   **„Nur Clip herunterladen" wird immer schon aktiv gesetzt** — der Nutzer kann
   sie nur wieder abwählen, wenn er doch den ganzen Tag will
@@ -324,7 +386,7 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 8. Kapitel-Splitting ⭐⭐⭐⭐
+### 9. Kapitel-Splitting ⭐⭐⭐⭐
 
 **Features:**
 - `--split-chapters` — Video in einzelne Kapitel-Dateien aufteilen
@@ -338,7 +400,7 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 9. Playlist-Modus ⭐⭐⭐
+### 10. Playlist-Modus ⭐⭐⭐
 
 **Features:**
 - Automatische Playlist-Erkennung
@@ -357,11 +419,11 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 10. yt-dlp Self-Update ⭐⭐⭐
+### 11. yt-dlp Self-Update ⭐⭐⭐
 
 **Features:**
 - Button "yt-dlp aktualisieren" → `yt-dlp -U` ausführen
-- **Start-Prüfung (gleiches Scan-Fenster wie Feature 5 Binary-Check):** Beim GUI-Start
+- **Start-Prüfung (gleiches Scan-Fenster wie Feature 6 Binary-Check):** Beim GUI-Start
   wird mitgeprüft, ob die `yt-dlp.exe` älter als X Tage ist (Config-Wert
   `ytDlpUpdateCheckDays`, Default 30) bzw. ob eine neuere Version verfügbar ist
 - **Versionsabgleich gegen GitHub** (zuverlässiger als nur Dateialter):
@@ -383,20 +445,20 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 - Statusmeldung "Aktuellste Version" / "Update verfügbar (v2026.11.23 → v2026.12.06)"
 
 **Technik / Verknüpfungen:**
-- Download + Fortschritts-Dialog: **Infrastruktur aus Feature 5 wiederverwenden**
+- Download + Fortschritts-Dialog: **Infrastruktur aus Feature 6 wiederverwenden**
   (gleiches Start-Prüffenster, gleicher Download-Mechanismus)
 - YouTube bricht regelmäßig wegen yt-dlp-Altern → häufige Updates sind kein
   Nice-to-have, sondern erhalten die Funktionalität
 
 **Aufwand:** S–M (GitHub-Abfrage + Dialog + Config-Keys sind klein; der aufwendige
-Teil — Download mit Fortschritt — kommt aus Feature 5)
+Teil — Download mit Fortschritt — kommt aus Feature 6)
 
 **Nutzen:** Immer aktuelle yt-dlp-Features + Bugfixes; funktioniert weiterhin,
 auch wenn YouTube die alten Versionen aushebelt
 
 ---
 
-### 11. Besserer Fehlerdialog ⭐⭐⭐
+### 12. Besserer Fehlerdialog ⭐⭐⭐
 
 **Features:**
 - yt-dlp-Fehlermeldungen parsen (statt nur Exit-Code)
@@ -416,7 +478,7 @@ auch wenn YouTube die alten Versionen aushebelt
 
 ---
 
-### 12. Toast-Benachrichtigungen (Fertig-Meldung) ⭐⭐⭐
+### 13. Toast-Benachrichtigungen (Fertig-Meldung) ⭐⭐⭐
 
 **Zweck:** Besondere Bedeutung bei **vielen/langerlaufenden Downloads** — User kann das GUI
 minimieren oder auslenken und wird benachrichtigt, wenn alles fertig ist.
@@ -441,7 +503,7 @@ minimieren oder auslenken und wird benachrichtigt, wenn alles fertig ist.
   - Alle Werte in `SnugUI.json` (wird beim ersten Start geschrieben)
   - Begründung: Der Nutzer soll sich nicht durch 20 Checkboxen hangeln müssen.
     Eine **GUI-Konfiguration** (Menüpunkt → klassischer Windows-Einstellungsdialog,
-    alle Config-Werte gesammelt) ist als eigene Feature-Idee notiert → Feature 17
+    alle Config-Werte gesammelt) ist als eigene Feature-Idee notiert → Feature 18
 
 **Technik (Reihenfolge = Präferenz):**
 1. **Echte Windows-Toasts via WinRT** (`Windows.UI.Notifications.ToastNotificationManager`,
@@ -466,7 +528,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 13. Drag & Drop (URLs ins GUI ziehen) ⭐⭐
+### 14. Drag & Drop (URLs ins GUI ziehen) ⭐⭐
 
 **Features:**
 - URLs direkt aus Browser in GUI-Fenster ziehen
@@ -481,7 +543,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 14. Weitere Audioformate ⭐⭐
+### 15. Weitere Audioformate ⭐⭐
 
 **Features:**
 - Nicht nur MP3, sondern auch:
@@ -498,7 +560,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 15. Dark Mode / Theme ⭐⭐
+### 16. Dark Mode / Theme ⭐⭐
 
 **Features:**
 - Dunkles Farbschema (aktuell: helles Windows-Standard-Look)
@@ -513,7 +575,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 16. Beispiel-Config-Datei (`SnugUI.example.json`) ⭐⭐
+### 17. Beispiel-Config-Datei (`SnugUI.example.json`) ⭐⭐
 
 **Idee:** Eine Beispieldatei mit allen bekannten Config-Keys und
 Platzhalter-Pfaden (statt echter Nutzer-Pfade) — für Menschen, die das Repo
@@ -540,7 +602,7 @@ Code rekonstruieren muss
 
 ---
 
-### 17. Einstellungs-Dialog (GUI-Konfiguration) ⭐⭐
+### 18. Einstellungs-Dialog (GUI-Konfiguration) ⭐⭐
 
 **Problem:** Neue Features (Clipboard, Toasts, Schnell-Download, …) bringen immer
 mehr Config-Werte mit sich. Aktuell liegen alle in `SnugUI.json` —
@@ -563,14 +625,14 @@ nur ein bequemer Editor darauf. Wer die JSON-Datei von Hand anfasst, verliert ni
 Features (Clipboard, Toasts, Schnell-Download, …) umgesetzt ist — dann muss der
 Dialog **nur einmal** alle Config-Werte abdecken und kann nicht jedes neue Feature
 hinterher adaptive Anpassungen bekommen. Voraussetzung: nach der UI-Überarbeitung
-(Feature 1), damit er ins neue Layout passt
+(Feature 2), damit er ins neue Layout passt
 
 **Nutzen:** auch Nicht-Techniker kommen an alle Einstellungen; GUI bleibt übersichtlich,
 weil alles hinter einem Button liegt
 
 ---
 
-### 18. Mehrsprachigkeit (i18n) ⭐⭐
+### 19. Mehrsprachigkeit (i18n) ⭐⭐
 
 **Features:**
 - Aktuell: Nur Deutsch
@@ -592,7 +654,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 19. Parallele Downloads ⭐ (niedrigste Priorität)
+### 20. Parallele Downloads ⭐ (niedrigste Priorität)
 
 **Status:** Bewusst später, da höheres Bot-Detection-Risiko bei YouTube
 
@@ -610,7 +672,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 20. Erweiterter Metadaten-Export ⭐ (Use-Case unklar)
+### 21. Erweiterter Metadaten-Export ⭐ (Use-Case unklar)
 
 **Features:**
 - `--write-info-json` — Metadaten als `.info.json` speichern
@@ -625,7 +687,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 21. Download-Verlauf / Archiv ⭐ (nur zur Übersicht)
+### 22. Download-Verlauf / Archiv ⭐ (nur zur Übersicht)
 
 **Features:**
 - **Nicht** zum Verhindern von Duplikaten (yt-dlp macht das selbst via `--download-archive`)
@@ -637,62 +699,6 @@ weil alles hinter einem Button liegt
 - Filter nach Datum, Modus (Audio/Video), etc.
 
 **Nutzen:** Übersichtliche Historie, Statistik ("Wie viele GB pro Monat?")
-
----
-
-## Qualitätsziele (gelten für JEDES Feature, keine einzelnen Features)
-
-### Automatisierte Tests
-
-**Warum:** Das Projekt wird über viele Sessions hinweg (teils KI-gestützt) weiterentwickelt.
-Ohne Tests kann jede Änderung unabsichtlich kaputt machen, was vorher lief — besonders
-kritisch, wenn die KI Code aus früheren Sessions nicht mehr im Kontext hat.
-
-**Grundvoraussetzung — testbare Architektur:**
-- Kernlogik von WinForms **entkoppeln**: reine Funktionen (Argument-Builder,
-  Config-Lesen/Schreiben, URL-Erkennung, Namens-Templates) müssen ohne GUI testbar sein
-- Aktueller Gegenpunkt: `New-YtDlpArguments` in `SnugUI.ps1` ist bereits eine
-  gute Ausgangsbasis — sie ist nur noch auszulagern/entkopplern
-
-**Was getestet wird (Kandidaten, PS 5.1-kompatibel):**
-| Bereich | Testidee |
-|---|---|
-| `New-YtDlpArguments` | Für jeden Modus (Audio/Video/später Playlist/Clips) die erwarteten Argumente prüfen |
-| Config | Schreiben → Lesen → Round-Trip; fehlende Keys → Defaults |
-| URL-Erkennung | Gültige/ungültige URLs (Basis für Clipboard-Monitoring + Drag&Drop) |
-| Namens-Templates | Presets ("einfach" etc.) → erwarteter Dateiname |
-| Cookie-Warnung | Schwellwert `cookieWarnDays` → Warn-Stufen |
-| yt-dlp-Integration (optional, Netzwerk) | `--simulate`-Dry-Run gegen bekannte URL — prüfen, dass der Aufruf durchgeht |
-
-**Test-Framework — zwei Optionen:**
-1. **Pester** (Standard für PowerShell-Tests, `Invoke-Pester`) — externe Modul-
-   Abhängigkeit, aber etabliert und mächtig; läuft offline
-2. **Schlanker Eigen-Harness** (z.B. `tests\Run-All.ps1` mit eigenen
-   `Assert-Equal`-Funktionen) — keine Abhängigkeit, weniger Features
-
-→ Entscheidung bei der ersten Umsetzungs-Session (Nutzer-Wunsch einholen)
-
-**Struktur:**
-```
-yt-dlp-snugui\
-├── tests\
-│   ├── Run-All.ps1              ← ein Befehl, alle Tests
-│   ├── Test-YtDlpArguments.ps1
-│   ├── Test-Config.ps1
-│   └── ...
-```
-
-**Prozess-Regeln (wichtig für KI-Sessions):**
-- **Nach jeder Code-Änderung:** `tests\Run-All.ps1` ausführen — muss grün sein
-- **Jedes neue Feature** bekommt Tests für seine Kernlogik mitgeliefert
-- **UI-Verhalten** (Layout, keine verdeckten Elemente, Mindestgröße) ist in PS 5.1
-  schwer zu automatisieren → **manuelle Checkliste** als Ergänzung:
-  `tests\UI-Checkliste.md` (Fenster verkleinern/maximieren, alle Buttons sichtbar, …
-  — inkl. Akzeptanzkriterium aus Feature 1)
-- Tests sind **Doku**: sie zeigen jeder künftigen Session (Mensch oder KI), welches
-  Verhalten garantiert ist
-
-**Aufwand:** XS–S für den Anfang (2–3 Testdateien + Runner); wächst mit den Features
 
 ---
 

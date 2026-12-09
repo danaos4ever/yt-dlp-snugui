@@ -51,7 +51,7 @@ dem Nutzer melden statt still auflösen.
   `Downloads/`, `*.log`, `SnugUI.json` (Nutzer-Einstellungen). Nur Skript,
   .bat, MD-Dateien, `.gitignore`, LICENSE.
 - **Am Ende jeder Session / jedes Milestones committen** — kleine, beschreibende
-  Messages mit Feature-Bezug („Feature 2: Clipboard-Monitoring",
+  Messages mit Feature-Bezug („Feature 3: Clipboard-Monitoring",
   „Fix: Liste-leeren-Button verdeckt"); am Ende pushen.
 - **Vor dem Commit: Tests grün** (siehe Abschnitt „Tests nach jeder Änderung").
 
@@ -64,6 +64,17 @@ Reihenfolge (Details + Befehle in ARCHITEKTUR.md Abschnitt 9):
 3. SelfTest: `… -File SnugUI.ps1 -SelfTest` → Exit 0
 4. Bei Prozess-/GUI-Änderungen zusätzlich: GUI-Autotest (Injection-Vorlage,
    ARCHITEKTUR 9.4). Kleines echtes Testvideo: `https://www.youtube.com/watch?v=i7XdavaN-k8`
+
+### Test-Pflichten für den Entwicklungsprozess (PLAN.md Feature 1)
+
+- Sobald die Test-Infrastruktur vorhanden ist (`tests\Run-All.ps1`), muss sie
+  **nach jeder Code-Änderung grün** sein — erst dann darf committet werden
+- **Jedes neue Feature** bekommt Tests für seine Kernlogik mitgeliefert
+- **Änderungen an Kernlogik** (Argument-Builder, Config, URL-Erkennung,
+  Namens-Templates …): die passenden bestehenden Tests **mitanpassen**, nicht
+  nur die neuen Fälle abdecken
+- UI-Verhalten ist manuell über `tests\UI-Checkliste.md` abzusichern, bis
+  Automatisierung möglich ist
 
 ## Definition of Done (pro Feature)
 

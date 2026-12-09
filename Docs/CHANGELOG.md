@@ -21,6 +21,14 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 
 ### Geändert
 
+- **Test-Infrastruktur als eigenes Feature 1 in PLAN.md elevated** (09.12.2026):
+  Der bisherige „Qualitätsziele"-Block unten wurde zum eigenständigen Feature
+  „1. Test-Infrastruktur & Test-Richtlinien (Fundament)"-promoviert und steht
+  jetzt VOR der UI-Überarbeitung; alle Features neu numeriert (UI-Überarbeitung
+  = Feature 2, … bis 22 = Download-Verlauf); Test-Pflichten (Tests für jedes
+  neue Feature, Tests bei Kernlogik-Änderungen mitanpassen, grün vor Commit)
+  in `AGENTS.md` verankert. Framework-Empfehlung: schlanker Eigen-Harness
+  (`tests\Run-All.ps1`) — Entscheidung bei Umsetzung mit Nutzer
 - **Projekt final benannt: `yt-dlp-snugui`** (entschieden 2026-12-07)
 - Verzeichnis-Struktur umgebaut: Code ins Projekt-Root (kein `src/` mehr),
   Doku (`PLAN.md`, `ARCHITEKTUR.md`, `CHANGELOG.md`) nach `Docs/`;
@@ -42,6 +50,7 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 
 ### Geplant (Reihenfolge = Nutzer-Priorität, Details in PLAN.md)
 
+- **Test-Infrastruktur & Test-Richtlinien** (Fundament, VOR der UI-Arbeit)
 - UI-Überarbeitung & Layout-Definition (inkl. Fix: „Liste leeren" wird verdeckt)
 - Clipboard-Monitoring mit `?t=`-Clip-Erkennung
 - Schnell-Download (direkt statt Warteschlange)
@@ -53,7 +62,7 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 - Drag & Drop, weitere Audioformate, Dark Mode, Einstellungs-Dialog,
   i18n, parallele Downloads, Metadaten-Export, Download-Verlauf
 - Beispiel-Config-Datei (`SnugUI.example.json`) — bewusst erst später, wenn
-  die meisten Config-Keys feststehen (PLAN.md Feature 16)
+  die meisten Config-Keys feststehen (PLAN.md Feature 17)
 
 ## [1.0.0] — 2026-12-06
 
