@@ -666,53 +666,6 @@ yt-dlp-snugui\
 
 ---
 
-### Versionsverwaltung mit Git (+ GitHub, sobald Zugang besteht)
-
-**Warum:** Jede KI-Session startet ohne Gedächtnis — die Git-Historie ist das
-Gedächtnis des Projekts. Außerdem: Rückgängig machen, Zwischenstände sichern,
-und (Ziel) andere Menschen zum Projekt ziehen, die z.B. übersetzen oder Features
-beitragen.
-
-**Status (09.12.2026): ✅ ERLEDIGT.** Repo `danaos4ever/yt-dlp-snugui` auf
-GitHub verbunden (SSH, Branch `main`), `.gitignore` angelegt, Commit-Disziplin
-gilt ab jetzt (siehe unten). Die Checklisten darunter bleiben als Referenz
-bestehen.
-
-**Was ins Repo gehört:**
-- `AGENTS.md` (Root), `Docs/PLAN.md`, `Docs/ARCHITEKTUR.md`, `Docs/CHANGELOG.md`,
-  `Docs/yt-dlp.README.md` (Doku/Referenz)
-- `SnugUI.ps1`, `SnugUI.bat`, `example.txt` (Code, Root)
-- `tests/` (sobald vorhanden)
-- `.gitignore` (siehe unten)
-- `AGENTS.md` (Root), `Docs/` (PLAN, ARCHITEKTUR, CHANGELOG, yt-dlp.README)
-
-**Was NIEMALS ins Repo gehört:**
-- ⛔ **`cookies.txt`** — enthält aktive Browser-Session-Tokens! (Sicherheitsrisiko,
-  auch in einem öffentlichen Repo nie committen)
-- ⛔ **Große Binaries** in `bin/` (`yt-dlp.exe`, `ffmpeg.exe`, `ffprobe.exe`,
-  `deno.exe` — zusammen ~400 MB): gehören nicht in Git. stattdessen:
-  `setup.ps1`-Skript bzw. Feature 5 (Auto-Download), das die Binaries von den
-  offiziellen Quellen herunterlädt (Versionsstand dokumentieren)
-- ⛔ `SnugUI.log`, `Downloads/` — Laufzeitdaten
-- ⚠️ `SnugUI.json` — enthält lokale Absolute Pfade des Nutzers →
-  nicht committen; stattdessen `SnugUI.example.json` mit Beispielpfaden
-
-**Vorgeschlagener `.gitignore` (angepasst an die neue Struktur):**
-```
-cookies.txt
-bin/
-Downloads/
-*.log
-SnugUI.json
-```
-
-**Commit-Disziplin (auch für KI-Sessions):**
-- Am **Ende jeder Session / jedes Milestones** committen — kleine, beschreibende Messages
-  (z.B. „Feature: Clipboard-Monitoring", „Fix: Liste-leeren-Button verdeckt")
-- Vor dem Commit: Tests grün (siehe Qualitätsziel „Automatisierte Tests")
-
----
-
 ## Architektur-Vorbereitung für v2
 
 Neue Modi werden als **Registry** abgebildet (Name → Parameter-Builder + UI-Panel), sodass

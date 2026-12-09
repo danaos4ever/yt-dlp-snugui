@@ -46,10 +46,14 @@ dem Nutzer melden statt still auflösen.
 
 ## Git-Hygiene
 
-- Niemals committen: `cookies.txt`, `bin/` (Fremdbinaries), `SnugUI.log`, echte
-  `SnugUI.json` (Nutzer-Einstellungen). Nur Skript, .bat, MD-Dateien.
-- Kleine, sinnvolle Commits mit Feature-Bezug („Feature 2: Clipboard-Monitoring").
-- `git init`/GitHub folgt dem Qualitätsziel in PLAN.md — Nutzer-Konto erforderlich.
+- Repo: `git@github.com:danaos4ever/yt-dlp-snugui.git`, Branch `main`.
+  `.gitignore` schließt aus: `cookies.txt`, `bin/` (Fremdbinaries),
+  `Downloads/`, `*.log`, `SnugUI.json` (Nutzer-Einstellungen). Nur Skript,
+  .bat, MD-Dateien, `.gitignore`, LICENSE.
+- **Am Ende jeder Session / jedes Milestones committen** — kleine, beschreibende
+  Messages mit Feature-Bezug („Feature 2: Clipboard-Monitoring",
+  „Fix: Liste-leeren-Button verdeckt"); am Ende pushen.
+- **Vor dem Commit: Tests grün** (siehe Abschnitt „Tests nach jeder Änderung").
 
 ## Tests nach jeder Änderung an `SnugUI.ps1`
 

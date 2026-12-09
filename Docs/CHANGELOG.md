@@ -15,6 +15,9 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
   Doppelklick auf `SnugUI.bat` erfolgreich; bestehende `SnugUI.json` wird sauber
   gelesen. Damit ist die Migration nach dem Verzeichnis-Umbau vollständig
   abgeschlossen — erledigte Migration-Restpunkte aus PLAN.md entfernt
+- **Git-Sektion aus PLAN.md entfernt** (09.12.2026): GitHub-Anbindung ist
+  erledigt; die dauerhaften Regeln (Was nie ins Repo gehört, Commit-Disziplin,
+  Tests vor Commit) sind in `AGENTS.md` → „Git-Hygiene" zusammengeführt
 
 ### Geändert
 
