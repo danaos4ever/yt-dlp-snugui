@@ -58,6 +58,9 @@ soll sich an die **ARCHITEKTUR.md** halten — insbesondere an die GUI-Layout-De
 - Dokumentation in **ARCHITEKTUR.md** (Abschnitt "GUI-Layout-Definition")
 - Bei jeder Feature-Planung: **Abfrage** — "Wie beeinflusst das Feature das GUI-Aussehen?"
 - Layout-Regeln sollten konsistent bleiben (Radio-Buttons für Modi, Dropdowns für Optionen, etc.)
+- **Der Fortschrittsbalken soll immer ganz unten im Fenster zu sehen sein** —
+  nie irgendwo in der Mitte; er ist das letzte Element der Aktionszeile und
+  bleibt beim Verkleinern/Erweitern unten verankert (Docking/Anchor)
 
 **Bekannter Fehler (beim Start):**
 - Die Schaltfläche **„Liste leeren"** (rechter Button-Stack neben der Queue-Liste) wird
