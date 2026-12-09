@@ -95,7 +95,7 @@ yt-dlp-snugui\
 │   └── ...
 ```
 
-**Prozess-Regeln (in AGENTS.md verankert):**
+**Prozess-Regeln (in `../AGENTS.md` verankert):**
 - **Nach jeder Code-Änderung:** `tests\Run-All.ps1` ausführen — muss grün sein,
   erst dann darf committet werden
 - **Jedes neue Feature** bekommt Tests für seine Kernlogik mitgeliefert;
