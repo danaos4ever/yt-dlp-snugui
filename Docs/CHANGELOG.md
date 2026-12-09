@@ -11,6 +11,10 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 - **GitHub-Anbindung** (09.12.2026): Repo `danaos4ever/yt-dlp-snugui` verbunden,
   `.gitignore` angelegt (`cookies.txt`, `bin/`, `Downloads/`, `*.log`,
   `SnugUI.json`), erster Commit gepusht. SSH-Zugriff via neuem Ed25519-Key
+- **Manuelle Nutzer-Abnahme** (09.12.2026): MP3- und Video-Download per
+  Doppelklick auf `SnugUI.bat` erfolgreich; bestehende `SnugUI.json` wird sauber
+  gelesen. Damit ist die Migration nach dem Verzeichnis-Umbau vollständig
+  abgeschlossen — erledigte Migration-Restpunkte aus PLAN.md entfernt
 
 ### Geändert
 

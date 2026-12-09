@@ -2,10 +2,8 @@
 
 Stand: 2026-12-08 · **MVP abgeschlossen & vom Nutzer abgenommen** (alle Tests bestanden)
 
-> **➡️ Nächster Schritt: GitHub-Anbindung** — lokales `git init` + `.gitignore` +
-> erster Commit, dann Remote anlegen und pushen (Details + Checkliste in der
-> Git-Sektion unten; Verzeichnis-Umbau ist erledigt, nur die Config-Pfade
-> sind noch alt).
+> **➡️ Nächster Schritt: Feature 1 — UI-Überarbeitung & Layout-Definition**
+> (GitHub-Anbindung, Verzeichnis-Umbau und Abnahmetest sind erledigt).
 
 > **Projektname (FINAL, entschieden 2026-12-07): `yt-dlp-snugui`** ✅
 > Verzeichnis/Repo-Name ist festgelegt und das Projektverzeichnis wurde
@@ -675,10 +673,10 @@ Gedächtnis des Projekts. Außerdem: Rückgängig machen, Zwischenstände sicher
 und (Ziel) andere Menschen zum Projekt ziehen, die z.B. übersetzen oder Features
 beitragen.
 
-**Status (2026-12-08):** ⏳ **NÄCHSTER SCHRITT.** Verzeichnis-Umbau ist abgeschlossen:
-Projekt liegt in `E:\Projekte\Development\yt-dlp-snugui\`, Code im **Root**,
-Doku in **`Docs/`** (früher `Test1/YT-DWL/`). Git ist lokal **noch nicht
-initialisiert**, `.gitignore` fehlt noch. GitHub-Konto/Zugang: siehe Checkliste unten.
+**Status (09.12.2026): ✅ ERLEDIGT.** Repo `danaos4ever/yt-dlp-snugui` auf
+GitHub verbunden (SSH, Branch `main`), `.gitignore` angelegt, Commit-Disziplin
+gilt ab jetzt (siehe unten). Die Checklisten darunter bleiben als Referenz
+bestehen.
 
 **Was ins Repo gehört:**
 - `AGENTS.md` (Root), `Docs/PLAN.md`, `Docs/ARCHITEKTUR.md`, `Docs/CHANGELOG.md`,
@@ -712,34 +710,6 @@ SnugUI.json
 - Am **Ende jeder Session / jedes Milestones** committen — kleine, beschreibende Messages
   (z.B. „Feature: Clipboard-Monitoring", „Fix: Liste-leeren-Button verdeckt")
 - Vor dem Commit: Tests grün (siehe Qualitätsziel „Automatisierte Tests")
-
-**Verzeichnis-Umbau (Migration) — Status: ERLEDIGT (Stand 2026-12-08):**
-
-Erledigt: `Test1/YT-DWL/` → `yt-dlp-snugui/` (Code im Root, Doku in `Docs/`,
-`src/` wieder entfernt) ✅ · Name final: **`yt-dlp-snugui`** ✅
-
-Restpunkte aus der Migration:
-- [x] `SnugUI.config.json`: Absolute Pfade in `defaultAudioFolder`/
-  `defaultVideoFolder` auf den neuen Root-Pfad korrigiert (08.12.2026)
-- [x] Pfad-Referenzen in den Docs nachgezogen (08.12.2026: PLAN.md,
-  ARCHITEKTUR.md, CHANGELOG.md, AGENTS.md aktualisiert)
-- [x] Programm-Dateien umbenannt: `SnugUI.ps1`, `SnugUI.bat`,
-  `SnugUI.config.json`, `SnugUI.log` (08.12.2026) — interne Referenzen im
-  Skript + der .bat mitgezogen
-- [x] Testlauf: BOM-Check (`efbbbf`), Syntax-Check, `-SelfTest` → Exit 0
-  (08.12.2026, nach dem Umbenannen)
-- [x] Fremdbinaries nach `bin/` verschoben: `yt-dlp.exe`, `ffmpeg.exe`,
-  `ffprobe.exe`, `deno.exe` (08.12.2026) — Skript-Pfade (`BinDir`,
-  `--ffmpeg-location`, `--js-runtimes`, PATH) mitgezogen; Tests grün.
-  `cookies.txt` bleibt im Root (nutzerspezifisch, eigene Entscheidung)
-- [x] Config umbenannt: `SnugUI.config.json` → `SnugUI.json` (08.12.2026) —
-  `$ConfigPath` im Skript + Docs mitgezogen; Tests grün. Manueller GUI-Test
-  des Nutzers: erfolgreich (08.12.2026, vor dem Umbenennen der Config)
-- [ ] GUI-Start per Doppelklick auf `SnugUI.bat` — vom Nutzer abnehmen
-  (nach der Config-Umbenennung: einmal gegenprüfen, dass die bestehende
-  `SnugUI.json` gelesen und keine frische Config mit Defaults erzeugt wurde)
-  (erwartet: frische Config wird mit korrigierten Pfaden gelesen, Downloads
-  landen in `yt-dlp-snugui\Downloads\…`)
 
 ---
 
