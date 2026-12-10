@@ -300,12 +300,41 @@ SnugUI-GUI werden alle gesammelten YouTube-URLs daraus importiert, gegen
 bereits heruntergeladene Videos abgeglichen und dann konfiguriert + in
 einem Rutsch in die Download-Queue übernommen.
 
+**Motivation („Killer-Feature" + „Kanal = Queue"):** Unterwegs ist die
+Telegram-App fast überall schneller offen als ein Browser oder Laptop — und
+ein privater Kanal als Sammelstelle ist ein Muster, das viele Leute schon
+natürlich nutzen. Wir erfinden keinen neuen Workflow, sondern hängen uns an
+einen bestehenden an. Zugleich dient der Kanal **gleichzeitig als Queue**:
+- **Reihenfolge** der Posts = Reihenfolge in der Queue (chronologisch)
+- **Status** über den Kanalverlauf sichtbar — auch vom Handy aus
+- Queue-Eingriffe wären unterwegs möglich (z.B. Post löschen = Eintrag aus der
+  Queue nehmen)
+
 **Workflow:**
 1. **Unterwegs:** YouTube-Links per Telegram-App sammeln (Handy)
 2. **Zuhause:** SnugUI öffnen → „Aus Telegram importieren"
 3. URLs aus den Nachrichten extrahieren, **Dedupe** gegen den Verlauf
 4. Importierte Einträge konfigurieren (Download-Typ, Größe, Qualität, …)
 5. **In einem Rutsch** in die Queue übernehmen und Download starten
+
+**Optionaler Ausbau — MP3 zurück in den Kanal (Audio-Modus only):**
+- Nach erfolgreichem Download + Extraktion lädt die GUI die **MP3** in den
+  Kanal (`SendFile` via WTelegramClient; User-Account erlaubt bis **2 GB** pro
+  Upload — Bot-API wäre da mit 50 MB deutlich schlechter)
+- Ein Post pro Datei, optional mit Caption (Titel/Künstler aus den yt-dlp-
+  Metadaten) → der Kanal wird rückwirkend zur kleinen Mediathek
+- **Nutzen:** bidirektionaler Sync — rein neue URLs, raus fertige Musik; die
+  MP3s sind vom Handy aus überall verfügbar
+- **Optional** pro Eintrag/als Config-Toggle „MP3 auch zu Telegram senden"
+  (Default: AUS — Upload kostet Zeit + Datenvolumen)
+- **Fehler entkoppeln:** Upload-Fehler erzeugen nur Warnung/Log — der
+  lokale Download darf niemals dafür als fehlgeschlagen gelten
+- **Nur Audio:** Video-Dateien werden nie hochgeladen
+- MP3-Posts werden beim Aufräumen der Queue **nicht** mitgelöscht (das ist der
+  Punkt); ein späteres „Kanal aufräumen", wenn lokal alles vorhanden ist, ist
+  denkbar
+- Hinweis: Die Dateien liegen dann auf Telegram-Servern (privater Kanal) —
+  nicht nur auf der eigenen Platte
 
 **Technischer Weg (recherchiert — Quelle: Google KI, Stand 2026-12-10;
 vor der Umsetzung selbst verifizieren):** User-Account-Zugriff via
@@ -366,7 +395,8 @@ lesen, nie loggen, nie committen; Ausschluss über `.gitignore` aufnehmen.
   - Separates Setup-Script (`TelegramSetup.ps1`), oder
   - Eigener „Telegram"-Tab in der GUI mit geführten Setup-Schritten
 - Erledigte Posts im Kanal löschen (wie in der KI-Beschreibung vorgeschlagen)
-  oder stehen lassen?
+  oder stehen lassen? **Tendenz: löschen** („Kanal = Queue" — der Kanal soll
+  von selbst klein bleiben); MP3-Posts bleiben bei Löschungen erhalten (s.o.)
 
 **Dedupe / Verlauf:**
 - Der Import muss bereits heruntergeladene Videos überspringen können
