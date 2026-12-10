@@ -19,6 +19,15 @@ Struktur: Code im Projekt-Root, Doku in `Docs/`.
 Regeln in dieser Datei haben Vorrang; Widersprüche gegenüber `Docs/PLAN.md`/`Docs/ARCHITEKTUR.md`
 dem Nutzer melden statt still auflösen.
 
+**`Docs/PLAN.md` hat ein Inhaltsverzeichnis** (`## Inhaltsverzeichnis`, direkt vor
+„Warum es dieses Projekt gibt"): Links auf die großen Abschnitte + nummerierte Liste aller
+Features mit Anker-Links. **Pflege-Pflicht:** Jede Änderung an Überschriften oder
+Feature-Liste in `Docs/PLAN.md` (Hinzufügen, Erledigen/Entfernen, Umbenennen,
+Umnummerieren) muss im selben Schritt im TOC nachgezogen werden. Anker-Slug nach
+GitHub-Regeln (Kleinbuchstaben, Satzzeichen/Emojis raus, Leerzeichen → Bindestrich;
+dadurch entstehen z. B. trailing `-` nach Emojis und doppelte `--` bei `&`/`/`).
+Links in VS Code/GitHub testen, Kimi-Code-Vorschau springt nicht.
+
 ## Arbeitsweise (eiserne Regeln)
 
 1. **Refinement vor Umsetzung.** Kein Code, bevor der Nutzer das Feature

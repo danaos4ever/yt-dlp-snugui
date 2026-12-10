@@ -25,6 +25,42 @@ Stand: 2026-12-08 · **MVP abgeschlossen & vom Nutzer abgenommen** (alle Tests b
 > dort auch die Test-Methodik für Erweiterungen. Dieses Dokument enthält nur noch,
 > was für die nächsten Schritte relevant ist.
 
+## Inhaltsverzeichnis
+
+**Dokument-Struktur:**
+[Warum es dieses Projekt gibt (Lernziel)](#warum-es-dieses-projekt-gibt-lernziel) ·
+[Geplante Features (v2+)](#geplante-features-v2) ·
+[Architektur-Vorbereitung für v2](#architektur-vorbereitung-für-v2) ·
+[Offene Punkte / Bekannte Einschränkungen](#offene-punkte--bekannte-einschränkungen)
+
+**Geplante Features** (in der Reihenfolge der Nutzer-Priorität):
+
+1. [Test-Infrastruktur & Test-Richtlinien (Fundament)](#1-test-infrastruktur--test-richtlinien-fundament-)
+2. [UI-Überarbeitung & Layout-Definition](#2-ui-überarbeitung--layout-definition-)
+3. [Clipboard-Monitoring](#3-clipboard-monitoring-)
+4. [Schnell-Download (Quick Download)](#4-schnell-download-quick-download-)
+5. [Thumbnail-Optionen](#5-thumbnail-optionen-)
+6. [Telegram-Import](#6-telegram-import-)
+7. [Binary-Check & Auto-Download beim Start](#7-binary-check--auto-download-beim-start-)
+8. [Kontextmenü (Rechtsklick auf Queue-Einträge)](#8-kontextmenü-rechtsklick-auf-queue-einträge-)
+9. [Clips / Zeitbereiche](#9-clips--zeitbereiche-)
+10. [Kapitel-Splitting](#10-kapitel-splitting-)
+11. [Playlist-Modus](#11-playlist-modus-)
+12. [yt-dlp Self-Update](#12-yt-dlp-self-update-)
+13. [Besserer Fehlerdialog](#13-besserer-fehlerdialog-)
+14. [Toast-Benachrichtigungen (Fertig-Meldung)](#14-toast-benachrichtigungen-fertig-meldung-)
+15. [Drag & Drop (URLs ins GUI ziehen)](#15-drag--drop-urls-ins-gui-ziehen-)
+16. [Weitere Audioformate](#16-weitere-audioformate-)
+17. [Dark Mode / Theme](#17-dark-mode--theme-)
+18. [Beispiel-Config-Datei (`SnugUI.example.json`)](#18-beispiel-config-datei-snuguiexamplejson-)
+19. [Einstellungs-Dialog (GUI-Konfiguration)](#19-einstellungs-dialog-gui-konfiguration-)
+20. [Mehrsprachigkeit (i18n)](#20-mehrsprachigkeit-i18n-)
+21. [Parallele Downloads](#21-parallele-downloads--niedrigste-priorität)
+22. [Erweiterter Metadaten-Export](#22-erweiterter-metadaten-export--use-case-unklar)
+23. [Download-Verlauf / Archiv](#23-download-verlauf--archiv--nur-zur-übersicht)
+
+---
+
 ## Warum es dieses Projekt gibt (Lernziel)
 
 Das Projekt ist bewusst auch ein **Lernprojekt**: Es soll zeigen, wie man sinnvoll
