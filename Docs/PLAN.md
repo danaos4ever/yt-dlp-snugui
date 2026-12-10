@@ -144,6 +144,12 @@ yt-dlp-snugui\
 
 **Vorteil:** Verhindert UI-Chaos bei weiteren Erweiterungen; alle Entwickler wissen, wo was hingehört.
 
+**GUI-Labor (Erkenntnis aus Session 2026-12-09/10):** Für die UI-Auswahl existiert
+`p2.ps1` im Projekt-Root — eine Element-Schau mit 7 Tabs (Basis, Listen+Werte,
+Menüs+Tray, Layout, Sonstige, Browser, ImageList). Es wird **nicht committet**
+(Ausschluss via `.git/info/exclude`). Der Nutzer will einzelne Tabs/Elemente daraus
+später in die finale Anwendung übernehmen — die Auswahl steht noch aus.
+
 ---
 
 ### 3. Clipboard-Monitoring ⭐⭐⭐⭐⭐
@@ -188,7 +194,7 @@ yt-dlp-snugui\
 **Wichtige UX-Überlegungen:**
 - ✅ **`?t=`-Parameter auswerten:** Enthält die Clipboard-URL eine YouTube-Zeitmarke
   (`?t=442`), wird sie beim Übernehmen automatisch als Clip-Startzeit („von")
-  übernommen — Details in Feature 8 (Clips / Zeitbereiche)
+  übernommen — Details in Feature 9 (Clips / Zeitbereiche)
 - ✅ **Nicht automatisch zur Queue hinzufügen** — Nutzer behält Kontrolle
 - ✅ URL landet **oben im Textfeld** — kann noch bearbeitet/gelöscht werden
 - ✅ Dialog ist **modal** — Fokus auf die Entscheidung
@@ -281,7 +287,102 @@ Aktueller Workflow für **eine einzelne Datei:**
 
 ---
 
-### 6. Binary-Check & Auto-Download beim Start ⭐⭐⭐⭐
+### 6. Telegram-Import ⭐⭐⭐
+
+**Status:** Idee / Recherche — der Nutzer recherchiert noch den Telegram-Zugang
+aus PowerShell heraus („DLL-Magie"). Technische Details erst bei der
+Umsetzung verfeinern (Refinement vor Umsetzung).
+
+**Idee (vom Nutzer, 2026-12-10):** Unterwegs interessante YouTube-Videos über
+Telegram sammeln — laut Recherche in einem **privaten Kanal** (z.B. „YouTube
+Queue"; s. „Technischer Weg" unten). Beim Öffnen der
+SnugUI-GUI werden alle gesammelten YouTube-URLs daraus importiert, gegen
+bereits heruntergeladene Videos abgeglichen und dann konfiguriert + in
+einem Rutsch in die Download-Queue übernommen.
+
+**Workflow:**
+1. **Unterwegs:** YouTube-Links per Telegram-App sammeln (Handy)
+2. **Zuhause:** SnugUI öffnen → „Aus Telegram importieren"
+3. URLs aus den Nachrichten extrahieren, **Dedupe** gegen den Verlauf
+4. Importierte Einträge konfigurieren (Download-Typ, Größe, Qualität, …)
+5. **In einem Rutsch** in die Queue übernehmen und Download starten
+
+**Technischer Weg (recherchiert — Quelle: Google KI, Stand 2026-12-10;
+vor der Umsetzung selbst verifizieren):** User-Account-Zugriff via
+**WTelegramClient** (MTProto) auf einen **privaten Kanal** — nicht Bot API.
+Das bringt DLL-Abhängigkeiten mit sich (Ausnahme bewusst: `libs\`-Unterordner
+statt „Eine Datei"), dafür funktioniert der Zugriff auf die eigenen Inhalte.
+
+**Einrichtung in Telegram (Nutzer-Seite):**
+1. In der Telegram-App einen **neuen privaten Kanal** anlegen (z.B.
+   „YouTube Queue") — zukünftig werden dort die Video-Links gepostet
+2. `my.telegram.org` im Browser öffnen, Login mit der **Handynummer**
+   (Login-Code kommt direkt als Telegram-Nachricht)
+3. **„API development tools"** → neue App erstellen (Titel/Kurzname beliebig,
+   z.B. PSQueue)
+4. **`api_id`** (Zahl) und **`api_hash`** (Zeichenkette) notieren
+
+**Einrichtung für PowerShell:**
+1. Unterordner **`libs\`** erstellen
+2. Dort **`WTelegramClient.dll`** (netstandard2.0) und die dazugehörigen
+   .NET-Bibliotheken (`System.Text.Json.dll`, `System.Memory.dll` usw.) ablegen
+3. Falls das Paket aus dem Internet geladen wurde, Dateien einmalig entsperren,
+   damit Windows sie nicht blockiert:
+   `Get-ChildItem -Path <Projektordner> -Recurse | Unblock-File`
+
+**Konfiguration hinterlegen:**
+- `api_id`, `api_hash`, Telefonnummer (Format `+49…`) und Kanalname in das
+  Skript bzw. eine `config.json` eintragen
+- Für `session_pathname` einen **festen Pfad** setzen
+  (z.B. `$PSScriptRoot\WTelegram.session`)
+
+**Erster manueller Login (Session erstellen):**
+1. Das Skript **einmalig von Hand** in einer normalen PowerShell-Konsole
+   starten (`powershell.exe`, nicht die ISE)
+2. WTelegramClient fragt in der Konsole nach dem **Bestätigungscode** (kommt
+   live per Telegram) und – falls aktiviert – dem **2FA-Passwort**
+3. Nach erfolgreicher Eingabe wird **`WTelegram.session`** erstellt — ab dann
+   läuft jeder weitere Start **komplett automatisch ohne erneuten Login**
+
+**Komponenten-Übersicht:**
+
+| Komponente | Zweck |
+|---|---|
+| `api_id` & `api_hash` | Identifiziert die eigene Anwendung gegenüber den Telegram-Servern |
+| `libs\`-Ordner | Stellt die .NET-Bibliotheken bereit, die PowerShell 5.1 nicht mitbringt |
+| `WTelegram.session` | Speichert den eingeloggten Zustand dauerhaft auf der Festplatte (**nicht weitergeben!**) |
+| `process-queue.ps1` | Liest die Nachrichten aus dem Kanal, übergibt URLs an yt-dlp, löscht erledigte Posts |
+
+> ⚠️ Hinweis: „process-queue.ps1" ist in der Google-KI-Beschreibung nur ein
+> Beispiel-Name — in unserem Projekt übernimmt später das **GUI-Skript
+> (`SnugUI.ps1`)** diese Rolle (bzw. der Telegram-Import-Teil davon).
+
+**Secrets-Schutz (Pflicht):** `api_id`/`api_hash`, Telefonnummer und vor allem
+`WTelegram.session` sind Zugangsdaten — Behandlung wie `cookies.txt`: nie
+lesen, nie loggen, nie committen; Ausschluss über `.gitignore` aufnehmen.
+
+**Offen (bei Umsetzung entscheiden):**
+- **Setup-Komplexität** ist hoch → zwei Optionen:
+  - Separates Setup-Script (`TelegramSetup.ps1`), oder
+  - Eigener „Telegram"-Tab in der GUI mit geführten Setup-Schritten
+- Erledigte Posts im Kanal löschen (wie in der KI-Beschreibung vorgeschlagen)
+  oder stehen lassen?
+
+**Dedupe / Verlauf:**
+- Der Import muss bereits heruntergeladene Videos überspringen können
+- Quelle noch offen: yt-dlp `--download-archive` (Dedupe ist für yt-dlp
+  eigentlich schon dabei) vs. eigene Verlaufs-Datei (Nutzer-Wunsch: „Verlauf.log")
+- Siehe auch **Feature 23** (Download-Verlauf / Archiv)
+
+**Verknüpfungen:**
+- Der Import fließt in die bestehende Queue-Infrastruktur
+- Falls GUI-Tab fürs Setup: Passung zur UI-Überarbeitung (Feature 2) prüfen
+
+**Aufwand:** Noch nicht bewertbar, solange der Telegram-Zugangsweg offen ist
+
+---
+
+### 7. Binary-Check & Auto-Download beim Start ⭐⭐⭐⭐
 
 **Problem:** Das PowerShell-Skript ist nur die „Fassade" — die eigentliche Arbeit
 macht `yt-dlp.exe` plus die Helper (`ffmpeg.exe`, `ffprobe.exe`, `deno.exe`).
@@ -318,7 +419,7 @@ bekommen?" nicht selbsterklärend.
 - **Zips entpacken** (ffmpeg/deno kommen als .zip): `Expand-Archive` (in 5.1 verfügbar)
 
 **Verknüpfung zu anderen Features:**
-- **Feature 11 (yt-dlp Self-Update):** gleiche Start-Prüfstelle und Infrastruktur
+- **Feature 12 (yt-dlp Self-Update):** gleiche Start-Prüfstelle und Infrastruktur
   (Download + Fortschritt) — einmal bauen, doppelt nutzen
 - **Git-Qualitätsziel:** weil die Binaries nicht ins Repo gehören, ist genau dieser
   Auto-Download der „Setup"-Ersatz — kein separates `setup.ps1` nötig
@@ -335,7 +436,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
 
 ---
 
-### 7. Kontextmenü (Rechtsklick auf Queue-Einträge) ⭐⭐⭐⭐
+### 8. Kontextmenü (Rechtsklick auf Queue-Einträge) ⭐⭐⭐⭐
 
 **Features:**
 - `URL kopieren`
@@ -352,7 +453,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
 
 ---
 
-### 8. Clips / Zeitbereiche ⭐⭐⭐⭐
+### 9. Clips / Zeitbereiche ⭐⭐⭐⭐
 
 **Features:**
 - Download von Zeitbereichen statt ganzer Dateien
@@ -386,7 +487,7 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 9. Kapitel-Splitting ⭐⭐⭐⭐
+### 10. Kapitel-Splitting ⭐⭐⭐⭐
 
 **Features:**
 - `--split-chapters` — Video in einzelne Kapitel-Dateien aufteilen
@@ -400,7 +501,7 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 10. Playlist-Modus ⭐⭐⭐
+### 11. Playlist-Modus ⭐⭐⭐
 
 **Features:**
 - Automatische Playlist-Erkennung
@@ -419,11 +520,11 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 11. yt-dlp Self-Update ⭐⭐⭐
+### 12. yt-dlp Self-Update ⭐⭐⭐
 
 **Features:**
 - Button "yt-dlp aktualisieren" → `yt-dlp -U` ausführen
-- **Start-Prüfung (gleiches Scan-Fenster wie Feature 6 Binary-Check):** Beim GUI-Start
+- **Start-Prüfung (gleiches Scan-Fenster wie Feature 7 Binary-Check):** Beim GUI-Start
   wird mitgeprüft, ob die `yt-dlp.exe` älter als X Tage ist (Config-Wert
   `ytDlpUpdateCheckDays`, Default 30) bzw. ob eine neuere Version verfügbar ist
 - **Versionsabgleich gegen GitHub** (zuverlässiger als nur Dateialter):
@@ -445,20 +546,20 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 - Statusmeldung "Aktuellste Version" / "Update verfügbar (v2026.11.23 → v2026.12.06)"
 
 **Technik / Verknüpfungen:**
-- Download + Fortschritts-Dialog: **Infrastruktur aus Feature 6 wiederverwenden**
+- Download + Fortschritts-Dialog: **Infrastruktur aus Feature 7 wiederverwenden**
   (gleiches Start-Prüffenster, gleicher Download-Mechanismus)
 - YouTube bricht regelmäßig wegen yt-dlp-Altern → häufige Updates sind kein
   Nice-to-have, sondern erhalten die Funktionalität
 
 **Aufwand:** S–M (GitHub-Abfrage + Dialog + Config-Keys sind klein; der aufwendige
-Teil — Download mit Fortschritt — kommt aus Feature 6)
+Teil — Download mit Fortschritt — kommt aus Feature 7)
 
 **Nutzen:** Immer aktuelle yt-dlp-Features + Bugfixes; funktioniert weiterhin,
 auch wenn YouTube die alten Versionen aushebelt
 
 ---
 
-### 12. Besserer Fehlerdialog ⭐⭐⭐
+### 13. Besserer Fehlerdialog ⭐⭐⭐
 
 **Features:**
 - yt-dlp-Fehlermeldungen parsen (statt nur Exit-Code)
@@ -478,7 +579,7 @@ auch wenn YouTube die alten Versionen aushebelt
 
 ---
 
-### 13. Toast-Benachrichtigungen (Fertig-Meldung) ⭐⭐⭐
+### 14. Toast-Benachrichtigungen (Fertig-Meldung) ⭐⭐⭐
 
 **Zweck:** Besondere Bedeutung bei **vielen/langerlaufenden Downloads** — User kann das GUI
 minimieren oder auslenken und wird benachrichtigt, wenn alles fertig ist.
@@ -503,7 +604,7 @@ minimieren oder auslenken und wird benachrichtigt, wenn alles fertig ist.
   - Alle Werte in `SnugUI.json` (wird beim ersten Start geschrieben)
   - Begründung: Der Nutzer soll sich nicht durch 20 Checkboxen hangeln müssen.
     Eine **GUI-Konfiguration** (Menüpunkt → klassischer Windows-Einstellungsdialog,
-    alle Config-Werte gesammelt) ist als eigene Feature-Idee notiert → Feature 18
+    alle Config-Werte gesammelt) ist als eigene Feature-Idee notiert → Feature 19
 
 **Technik (Reihenfolge = Präferenz):**
 1. **Echte Windows-Toasts via WinRT** (`Windows.UI.Notifications.ToastNotificationManager`,
@@ -528,7 +629,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 14. Drag & Drop (URLs ins GUI ziehen) ⭐⭐
+### 15. Drag & Drop (URLs ins GUI ziehen) ⭐⭐
 
 **Features:**
 - URLs direkt aus Browser in GUI-Fenster ziehen
@@ -543,7 +644,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 15. Weitere Audioformate ⭐⭐
+### 16. Weitere Audioformate ⭐⭐
 
 **Features:**
 - Nicht nur MP3, sondern auch:
@@ -560,7 +661,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 16. Dark Mode / Theme ⭐⭐
+### 17. Dark Mode / Theme ⭐⭐
 
 **Features:**
 - Dunkles Farbschema (aktuell: helles Windows-Standard-Look)
@@ -575,7 +676,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 17. Beispiel-Config-Datei (`SnugUI.example.json`) ⭐⭐
+### 18. Beispiel-Config-Datei (`SnugUI.example.json`) ⭐⭐
 
 **Idee:** Eine Beispieldatei mit allen bekannten Config-Keys und
 Platzhalter-Pfaden (statt echter Nutzer-Pfade) — für Menschen, die das Repo
@@ -602,7 +703,7 @@ Code rekonstruieren muss
 
 ---
 
-### 18. Einstellungs-Dialog (GUI-Konfiguration) ⭐⭐
+### 19. Einstellungs-Dialog (GUI-Konfiguration) ⭐⭐
 
 **Problem:** Neue Features (Clipboard, Toasts, Schnell-Download, …) bringen immer
 mehr Config-Werte mit sich. Aktuell liegen alle in `SnugUI.json` —
@@ -632,7 +733,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 19. Mehrsprachigkeit (i18n) ⭐⭐
+### 20. Mehrsprachigkeit (i18n) ⭐⭐
 
 **Features:**
 - Aktuell: Nur Deutsch
@@ -654,7 +755,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 20. Parallele Downloads ⭐ (niedrigste Priorität)
+### 21. Parallele Downloads ⭐ (niedrigste Priorität)
 
 **Status:** Bewusst später, da höheres Bot-Detection-Risiko bei YouTube
 
@@ -672,7 +773,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 21. Erweiterter Metadaten-Export ⭐ (Use-Case unklar)
+### 22. Erweiterter Metadaten-Export ⭐ (Use-Case unklar)
 
 **Features:**
 - `--write-info-json` — Metadaten als `.info.json` speichern
@@ -687,7 +788,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 22. Download-Verlauf / Archiv ⭐ (nur zur Übersicht)
+### 23. Download-Verlauf / Archiv ⭐ (nur zur Übersicht)
 
 **Features:**
 - **Nicht** zum Verhindern von Duplikaten (yt-dlp macht das selbst via `--download-archive`)
