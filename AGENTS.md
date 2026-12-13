@@ -142,6 +142,13 @@ Jede Code-Änderung ist erst „erfolgreich abgeschlossen", wenn **alle** Punkte
   `Docs/ARCHITEKTUR.md` lesen.
 - Session-Ende: offene Punkte und Erkenntnisse in `Docs/PLAN.md` bzw.
   `Docs/ARCHITEKTUR.md` festhalten — nie nur im Chatverlauf.
+- **Interstitial Journaling (Mini-Retro):** Nach jedem abgeschlossenen
+  Arbeitsabschluss — also nach dem CHANGELOG-Eintrag und dem Push der
+  Änderungen (der Nutzer nennt solche Abschlüsse künftig „Releases") — regt der
+  Agent den Nutzer kurz an: *Was habe ich heute gelernt und was würde ich beim
+  nächsten Mal besser machen?* Die Antworten des Nutzers werden mitgenommen
+  und dort festgehalten, wo sie hingehören (Erkenntnisse → `Docs/`,
+  Prozess-Änderungen → diese Datei).
 - Bei Kontextverlust: `Docs/ARCHITEKTUR.md` ist die Wahrheit über den Ist-Zustand,
   `Docs/PLAN.md` über die Pläne. Nicht aus dem Gesprächsgedächtnis rekonstruieren.
 
