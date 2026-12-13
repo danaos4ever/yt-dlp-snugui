@@ -24,6 +24,14 @@ UI-Zusammenfassung erweitert, `Docs/ARCHITEKTUR.md` um Abschnitt 11
 Arbeitsregeln: halb-automatisierter Release-Schritt (Versions-Boost +
 README-Update, nur auf Nutzer-Freigabe) und Interstitial Journaling.
 
+**Statistik des Tages:**
+
+| Kennzahl | Wert |
+|---|---|
+| Generierte Tokens | 603.734 |
+| Ø Tokens/Task | 760 |
+| Ø Geschwindigkeit | 198,0 t/s |
+
 **Meine Erkenntnisse (aus dem Abschluss-Gespräch / Mini-Retro):**
 
 - **Versteckte Konfiguration lohnt sich zu hinterfragen:** Ich nutze Kimi Code
