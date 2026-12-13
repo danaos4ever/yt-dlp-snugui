@@ -33,13 +33,22 @@ README-Update, nur auf Nutzer-Freigabe) und Interstitial Journaling.
   verfügbaren Fensters. In der Kimi-Code-Oberfläche gibt es dafür keine
   Einstellung; mit Hilfe von Google KI bin ich in der Konfigurationsdatei
   (`C:\Users\***\.kimi-code\config.toml`) auf `[loop_control]` gestoßen:
-  `compaction_trigger_ratio = 0.85` und `reserved_context_size = 15000`.
+
+  ```toml
+  [loop_control]
+  # Prozentualer Schwellenwert für Auto-Compact (Wert zwischen 0.5 und 0.99, Standard: 0.85)
+  compaction_trigger_ratio = 0.85
+
+  # Reservierte Tokens für die Antwortgenerierung (Standard: 50000)
+  reserved_context_size = 15000
+  ```
+
   Beides griff während der Laufzeit ohne Neustart — deutlich längere Sessions
-  ohne Zusammenfassung, ohne Qualitätsnachteil. **Learning:** Nur weil eine
-  Software eine hohe Versionsnummer hat und schon länger verfügbar ist, heißt
-  es nicht, dass jedes Feature perfekt funktioniert. Wie oft lohnt es sich,
-  die KI zu fragen, um versteckte Konfiguration zu finden, die nur in der
-  Doku des Herstellers irgendwo versteckt liegt.
+  ohne Zusammenfassung, ohne Qualitätsnachteil.
+  **Learning:** Nur weil eine Software eine hohe Versionsnummer hat und schon
+  länger verfügbar ist, heißt es nicht, dass jedes Feature perfekt funktioniert.
+  Wie oft lohnt es sich, die KI zu fragen, um versteckte Konfiguration zu
+  finden, die nur in der Doku des Herstellers irgendwo versteckt liegt.
 - **Scribbles sind ein Ankerpunkt — auch wenn das Tool nicht ideal ist:**
   Ich habe die UI-Scribbles in Excalidraw gemalt (kostenlos, wirklich top) —
   für die spätere Verwendung mit dem Modell war das Tool aber fast völlig
@@ -47,7 +56,8 @@ README-Update, nur auf Nutzer-Freigabe) und Interstitial Journaling.
   Scribbles nicht vergebens: Sie gaben mir im ganzen Prozess einen Ankerpunkt,
   an dem ich mich orientieren und mir die UI besser vorstellen konnte,
   bevor sie gebaut wurde — besonders wertvoll, wenn man wie ich sonst keine
-  Windows-UIs baut. **Beim nächsten Mal:** ein anderes UI-Scribble-Tool mit
-  realistischeren UI-Elementen verwenden; die Funktionsweise lässt sich
-  allerdings vermutlich nicht besser grafisch beschreiben als anhand eines
-  Prototyps plus Texteingabe direkt im Kontextfenster.
+  Windows-UIs baut.
+  **Beim nächsten Mal:** ein anderes UI-Scribble-Tool mit realistischeren
+  UI-Elementen verwenden; die Funktionsweise lässt sich allerdings vermutlich
+  nicht besser grafisch beschreiben als anhand eines Prototyps plus
+  Texteingabe direkt im Kontextfenster.
