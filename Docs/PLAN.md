@@ -4,8 +4,8 @@ Stand: 2026-12-13 · **UI-Prototyp erstellt & abgenommen** (eigenständige Datei
 `UI-Prototype.ps1`, Layout nach Scribble); MVP abgeschlossen & abgenommen.
 
 > **➡️ Nächster Schritt: Feature 1 — UI-Prototyp in `SnugUI.ps1` mergen &
-> echte yt-dlp-Anbindung**, danach Feature 2 — Test-Infrastruktur (Fundament),
-> dann Feature 3 — Config-Integration.
+> echte yt-dlp-Anbindung**, danach Feature 2 — Versions-Management, dann
+> Feature 3 — Test-Infrastruktur (Fundament), dann Feature 4 — Config-Integration.
 > (GitHub-Anbindung, Verzeichnis-Umbau und Abnahmetest sind erledigt.)
 
 > **Projektname (FINAL, entschieden 2026-12-07): `yt-dlp-snugui`** ✅
@@ -39,30 +39,31 @@ Stand: 2026-12-13 · **UI-Prototyp erstellt & abgenommen** (eigenständige Datei
 **Geplante Features** (in der Reihenfolge der Nutzer-Priorität):
 
 1. [UI-Prototyp mergen & echte yt-dlp-Anbindung](#1-ui-prototyp-mergen--echte-yt-dlp-anbindung-)
-2. [Test-Infrastruktur & Test-Richtlinien (Fundament)](#2-test-infrastruktur--test-richtlinien-fundament-)
-3. [Config-Integration (Presets & Defaults aus SnugUI.json)](#3-config-integration-presets--defaults-aus-snuguijson-)
-4. [Clipboard-Monitoring](#4-clipboard-monitoring-)
-5. [Schnell-Download (Quick Download)](#5-schnell-download-quick-download-)
-6. [Thumbnail-Optionen](#6-thumbnail-optionen-)
-7. [Telegram-Import](#7-telegram-import-)
-8. [Binary-Check & Auto-Download beim Start](#8-binary-check--auto-download-beim-start-)
-9. [Kontextmenü (Rechtsklick auf Queue-Einträge)](#9-kontextmenü-rechtsklick-auf-queue-einträge-)
-10. [Clips / Zeitbereiche](#10-clips--zeitbereiche-)
-11. [Kapitel-Splitting](#11-kapitel-splitting-)
-12. [Playlist-Modus](#12-playlist-modus-)
-13. [yt-dlp Self-Update](#13-yt-dlp-self-update-)
-14. [Besserer Fehlerdialog](#14-besserer-fehlerdialog-)
-15. [Toast-Benachrichtigungen (Fertig-Meldung)](#15-toast-benachrichtigungen-fertig-meldung-)
-16. [Drag & Drop (URLs ins GUI ziehen)](#16-drag--drop-urls-ins-gui-ziehen-)
-17. [Weitere Audioformate](#17-weitere-audioformate-)
-18. [Dark Mode / Theme](#18-dark-mode--theme-)
-19. [Beispiel-Config-Datei (`SnugUI.example.json`)](#19-beispiel-config-datei-snuguiexamplejson-)
-20. [Einstellungs-Dialog (GUI-Konfiguration)](#20-einstellungs-dialog-gui-konfiguration-)
-21. [Mehrsprachigkeit (i18n)](#21-mehrsprachigkeit-i18n-)
-22. [Parallele Downloads](#22-parallele-downloads--niedrigste-priorität)
-23. [Erweiterter Metadaten-Export](#23-erweiterter-metadaten-export--use-case-unklar)
-24. [Download-Verlauf / Archiv](#24-download-verlauf--archiv--nur-zur-übersicht)
-25. [Filename-Template-Hilfetext](#25-filename-template-hilfetext--muss-noch-verfeinert-werden)
+2. [Versions-Management (Schema, Speicherort & Update-Erkennung)](#2-versions-management-schema-speicherort--update-erkennung-)
+3. [Test-Infrastruktur & Test-Richtlinien (Fundament)](#3-test-infrastruktur--test-richtlinien-fundament-)
+4. [Config-Integration (Presets & Defaults aus SnugUI.json)](#4-config-integration-presets--defaults-aus-snuguijson-)
+5. [Clipboard-Monitoring](#5-clipboard-monitoring-)
+6. [Schnell-Download (Quick Download)](#6-schnell-download-quick-download-)
+7. [Thumbnail-Optionen](#7-thumbnail-optionen-)
+8. [Telegram-Import](#8-telegram-import-)
+9. [Binary-Check & Auto-Download beim Start](#9-binary-check--auto-download-beim-start-)
+10. [Kontextmenü (Rechtsklick auf Queue-Einträge)](#10-kontextmenü-rechtsklick-auf-queue-einträge-)
+11. [Clips / Zeitbereiche](#11-clips--zeitbereiche-)
+12. [Kapitel-Splitting](#12-kapitel-splitting-)
+13. [Playlist-Modus](#13-playlist-modus-)
+14. [yt-dlp Self-Update](#14-yt-dlp-self-update-)
+15. [Besserer Fehlerdialog](#15-besserer-fehlerdialog-)
+16. [Toast-Benachrichtigungen (Fertig-Meldung)](#16-toast-benachrichtigungen-fertig-meldung-)
+17. [Drag & Drop (URLs ins GUI ziehen)](#17-drag--drop-urls-ins-gui-ziehen-)
+18. [Weitere Audioformate](#18-weitere-audioformate-)
+19. [Dark Mode / Theme](#19-dark-mode--theme-)
+20. [Beispiel-Config-Datei (`SnugUI.example.json`)](#20-beispiel-config-datei-snuguiexamplejson-)
+21. [Einstellungs-Dialog (GUI-Konfiguration)](#21-einstellungs-dialog-gui-konfiguration-)
+22. [Mehrsprachigkeit (i18n)](#22-mehrsprachigkeit-i18n-)
+23. [Parallele Downloads](#23-parallele-downloads--niedrigste-priorität)
+24. [Erweiterter Metadaten-Export](#24-erweiterter-metadaten-export--use-case-unklar)
+25. [Download-Verlauf / Archiv](#25-download-verlauf--archiv--nur-zur-übersicht)
+26. [Filename-Template-Hilfetext](#26-filename-template-hilfetext--muss-noch-verfeinert-werden)
 
 ---
 
@@ -146,7 +147,57 @@ später in die finale Anwendung übernehmen — die Auswahl steht noch aus.
 
 ---
 
-### 2. Test-Infrastruktur & Test-Richtlinien (Fundament) ⭐⭐⭐⭐⭐
+### 2. Versions-Management (Schema, Speicherort & Update-Erkennung) ⭐⭐⭐⭐
+
+**Status:** Kleiner Umfang — die Versions-Variable `$script:AppVersion` existiert
+bereits oben im UI-Prototyp (Fenstertitel „yt-dlp SnugUI"). Umsetzung zusammen
+mit dem Merge (Feature 1); Schema und Erkennung mit dem Nutzer verfeinern.
+
+**Frage 1 — Wie kann von außen erkannt werden, ob es eine neuere Version gibt?**
+- Vorschlag: Ein Release bleibt die Papier-Handlung aus `AGENTS.md`
+  (`CHANGELOG.md`-Versionseintrag + Git-Tag). Für die automatische Erkennung
+  gleicht das Skript seine eigene Version mit GitHub ab — z.B. über die
+  Releases-API (`api.github.com/repos/danaos4ever/yt-dlp-snugui/releases/latest`)
+  oder eine Versions-Datei im Repo. Das ist die Grundlage für den Menüpunkt
+  „Check for Updates..." (Feature 14, yt-dlp Self-Update — gleiche Infrastruktur).
+- Da die Auslieferung über das Repo läuft (kein Installer), lädt der Nutzer
+  eine neuere `SnugUI.ps1` manuell aus dem Repo.
+
+**Frage 2 — Wo wird die Version gehalten?**
+- Vorschlag: **Single Source of Truth in `SnugUI.ps1`** (Variable ganz oben im
+  Skript, im Prototyp bereits vorhanden). **Nicht** in `SnugUI.json`: die Config
+  ist nutzereditierbar und wird nicht versioniert → Drift-Gefahr.
+- Beim Release wird dieselbe Nummer als CHANGELOG-Eintrag und Git-Tag gespiegelt.
+
+**Frage 3 — Schema (Vorschlag, konsistent zu SemVer in `AGENTS.md`):**
+- Drei Stellen `MAJOR.MINOR.PATCH`:
+  - **MAJOR** bleibt `0`, bis alle wichtigen Features aus `PLAN.md` erledigt sind
+    → dann `1.0.0` („stabil")
+  - **MINOR** pro ausgeliefertem größerem Feature hochgezählt
+  - **PATCH** für Bugfixes und kleine Änderungen, die kleiner als ein Feature sind
+- Release-Takt unverändert: Releases macht der Nutzer (`AGENTS.md`); bis dahin
+  sammelt sich alles unter `[Unreleased]` im CHANGELOG.
+
+**README.md & Definition of Done (halb-automatisierter Release-Schritt):**
+- Im Repo gibt es bereits eine `README.md` (aktuell minimal: Titel +
+  Ein-Zeiler-Beschreibung). Beim Release muss dort stehen:
+  - die **aktuelle Versionsnummer**
+  - eine **Zusammenfassung der letzten Änderungen** aus `Docs/CHANGELOG.md`
+    (verdichtet aus dem jeweiligen Versionseintrag)
+- Das **Hochziehen der Versionsnummer** (in `SnugUI.ps1`) **und** das Aktualisieren
+  der README werden **Teil der Definition of Done** pro Release — als
+  **halb-automatisierter Prozess**: Der Agent bereitet die Änderungen vor
+  (Versions-Boost + README-/CHANGELOG-Text), **ausgelöst und freigegeben wird
+  aber ausschließlich vom Nutzer — nie eigenständig durch den Agenten**
+  (konsistent zur Release-Regel in `AGENTS.md`).
+
+**Offen (Refinement):** Startwert (`0.1.0` vs. `0.0.1`); genauer Mechanismus der
+Update-Prüfung (API vs. Versions-Datei) zusammen mit Feature 14; genauer Umfang
+des README-Änderungs-Reviews (nur letzter Versionseintrag oder auch „Unreleased").
+
+---
+
+### 3. Test-Infrastruktur & Test-Richtlinien (Fundament) ⭐⭐⭐⭐⭐
 
 **Status:** Direkt nach dem Merge (Feature 1) — Stabilitäts-Fundament für alle
 weiteren Features. Die UI-Arbeit lief bewusst vorgelagert im separaten
@@ -212,9 +263,9 @@ yt-dlp-snugui\
 
 ---
 
-### 3. Config-Integration (Presets & Defaults aus SnugUI.json) ⭐⭐⭐⭐⭐
+### 4. Config-Integration (Presets & Defaults aus SnugUI.json) ⭐⭐⭐⭐⭐
 
-**Status:** Nach der Test-Infrastruktur (Feature 2) — kommt nach dem Merge.
+**Status:** Nach der Test-Infrastruktur (Feature 3) — kommt nach dem Merge.
 
 **Warum:** Der UI-Prototyp hat alle Auswahlfelder (Preset, Format, Codec,
 Quality, Solution, Naming …), aber noch statische Inhalte. Die Werte sollen
@@ -237,11 +288,11 @@ anpassbar sind.
   vorwärtskompatibel) wiederverwenden
 
 **Abhängigkeit:** UI-Prototyp gemerged (Feature 1); Test-Infrastruktur
-(Feature 2) für die Config-Round-Trip-Tests
+(Feature 3) für die Config-Round-Trip-Tests
 
 ---
 
-### 4. Clipboard-Monitoring ⭐⭐⭐⭐⭐
+### 5. Clipboard-Monitoring ⭐⭐⭐⭐⭐
 
 **Status:** Hohe Priorität — verbessert den Workflow erheblich
 
@@ -283,7 +334,7 @@ anpassbar sind.
 **Wichtige UX-Überlegungen:**
 - ✅ **`?t=`-Parameter auswerten:** Enthält die Clipboard-URL eine YouTube-Zeitmarke
   (`?t=442`), wird sie beim Übernehmen automatisch als Clip-Startzeit („von")
-  übernommen — Details in Feature 10 (Clips / Zeitbereiche)
+  übernommen — Details in Feature 11 (Clips / Zeitbereiche)
 - ✅ **Nicht automatisch zur Queue hinzufügen** — Nutzer behält Kontrolle
 - ✅ URL landet **oben im Textfeld** — kann noch bearbeitet/gelöscht werden
 - ✅ Dialog ist **modal** — Fokus auf die Entscheidung
@@ -298,7 +349,7 @@ anpassbar sind.
 
 ---
 
-### 5. Schnell-Download (Quick Download) ⭐⭐⭐⭐⭐
+### 6. Schnell-Download (Quick Download) ⭐⭐⭐⭐⭐
 
 **Status:** Essentiell für geschmeidiges Arbeiten mit dem Tool
 
@@ -361,7 +412,7 @@ Aktueller Workflow für **eine einzelne Datei:**
 
 ---
 
-### 6. Thumbnail-Optionen ⭐⭐⭐⭐
+### 7. Thumbnail-Optionen ⭐⭐⭐⭐
 
 **Features:**
 - `--write-thumbnail` — Thumbnail als separate Bilddatei speichern
@@ -376,7 +427,7 @@ Aktueller Workflow für **eine einzelne Datei:**
 
 ---
 
-### 7. Telegram-Import ⭐⭐⭐
+### 8. Telegram-Import ⭐⭐⭐
 
 **Status:** Idee / Recherche — der Nutzer recherchiert noch den Telegram-Zugang
 aus PowerShell heraus („DLL-Magie"). Technische Details erst bei der
@@ -493,7 +544,7 @@ lesen, nie loggen, nie committen; Ausschluss über `.gitignore` aufnehmen.
 - Der Import muss bereits heruntergeladene Videos überspringen können
 - Quelle noch offen: yt-dlp `--download-archive` (Dedupe ist für yt-dlp
   eigentlich schon dabei) vs. eigene Verlaufs-Datei (Nutzer-Wunsch: „Verlauf.log")
-- Siehe auch **Feature 24** (Download-Verlauf / Archiv)
+- Siehe auch **Feature 25** (Download-Verlauf / Archiv)
 
 **Verknüpfungen:**
 - Der Import fließt in die bestehende Queue-Infrastruktur
@@ -503,7 +554,7 @@ lesen, nie loggen, nie committen; Ausschluss über `.gitignore` aufnehmen.
 
 ---
 
-### 8. Binary-Check & Auto-Download beim Start ⭐⭐⭐⭐
+### 9. Binary-Check & Auto-Download beim Start ⭐⭐⭐⭐
 
 **Problem:** Das PowerShell-Skript ist nur die „Fassade" — die eigentliche Arbeit
 macht `yt-dlp.exe` plus die Helper (`ffmpeg.exe`, `ffprobe.exe`, `deno.exe`).
@@ -540,7 +591,7 @@ bekommen?" nicht selbsterklärend.
 - **Zips entpacken** (ffmpeg/deno kommen als .zip): `Expand-Archive` (in 5.1 verfügbar)
 
 **Verknüpfung zu anderen Features:**
-- **Feature 13 (yt-dlp Self-Update):** gleiche Start-Prüfstelle und Infrastruktur
+- **Feature 14 (yt-dlp Self-Update):** gleiche Start-Prüfstelle und Infrastruktur
   (Download + Fortschritt) — einmal bauen, doppelt nutzen
 - **Git-Qualitätsziel:** weil die Binaries nicht ins Repo gehören, ist genau dieser
   Auto-Download der „Setup"-Ersatz — kein separates `setup.ps1` nötig
@@ -557,7 +608,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
 
 ---
 
-### 9. Kontextmenü (Rechtsklick auf Queue-Einträge) ⭐⭐⭐⭐
+### 10. Kontextmenü (Rechtsklick auf Queue-Einträge) ⭐⭐⭐⭐
 
 **Features:**
 - `URL kopieren`
@@ -574,7 +625,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
 
 ---
 
-### 10. Clips / Zeitbereiche ⭐⭐⭐⭐
+### 11. Clips / Zeitbereiche ⭐⭐⭐⭐
 
 **Features:**
 - Download von Zeitbereichen statt ganzer Dateien
@@ -592,7 +643,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
   - Kurz-Links: `https://youtu.be/XXXX?t=442`
   - Watch-URLs (auch als Teil einer Playlist): `...&t=442` — der `t`-Parameter
     steht immer, egal ob additional Parameters wie `list=` dabei sind
-- **Regel:** Beim Einfügen einer Clipboard-URL (Feature 4) wird `t=<Sekunden>`
+- **Regel:** Beim Einfügen einer Clipboard-URL (Feature 5) wird `t=<Sekunden>`
   geparst und **automatisch als Startzeit („von") besetzt**; die Clip-Checkbox
   **„Nur Clip herunterladen" wird immer schon aktiv gesetzt** — der Nutzer kann
   sie nur wieder abwählen, wenn er doch den ganzen Tag will
@@ -608,7 +659,7 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 11. Kapitel-Splitting ⭐⭐⭐⭐
+### 12. Kapitel-Splitting ⭐⭐⭐⭐
 
 **Features:**
 - `--split-chapters` — Video in einzelne Kapitel-Dateien aufteilen
@@ -622,7 +673,7 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 12. Playlist-Modus ⭐⭐⭐
+### 13. Playlist-Modus ⭐⭐⭐
 
 **Features:**
 - Automatische Playlist-Erkennung
@@ -641,11 +692,11 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 13. yt-dlp Self-Update ⭐⭐⭐
+### 14. yt-dlp Self-Update ⭐⭐⭐
 
 **Features:**
 - Button "yt-dlp aktualisieren" → `yt-dlp -U` ausführen
-- **Start-Prüfung (gleiches Scan-Fenster wie Feature 8 Binary-Check):** Beim GUI-Start
+- **Start-Prüfung (gleiches Scan-Fenster wie Feature 9 Binary-Check):** Beim GUI-Start
   wird mitgeprüft, ob die `yt-dlp.exe` älter als X Tage ist (Config-Wert
   `ytDlpUpdateCheckDays`, Default 30) bzw. ob eine neuere Version verfügbar ist
 - **Versionsabgleich gegen GitHub** (zuverlässiger als nur Dateialter):
@@ -667,20 +718,20 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 - Statusmeldung "Aktuellste Version" / "Update verfügbar (v2026.11.23 → v2026.12.06)"
 
 **Technik / Verknüpfungen:**
-- Download + Fortschritts-Dialog: **Infrastruktur aus Feature 8 wiederverwenden**
+- Download + Fortschritts-Dialog: **Infrastruktur aus Feature 9 wiederverwenden**
   (gleiches Start-Prüffenster, gleicher Download-Mechanismus)
 - YouTube bricht regelmäßig wegen yt-dlp-Altern → häufige Updates sind kein
   Nice-to-have, sondern erhalten die Funktionalität
 
 **Aufwand:** S–M (GitHub-Abfrage + Dialog + Config-Keys sind klein; der aufwendige
-Teil — Download mit Fortschritt — kommt aus Feature 8)
+Teil — Download mit Fortschritt — kommt aus Feature 9)
 
 **Nutzen:** Immer aktuelle yt-dlp-Features + Bugfixes; funktioniert weiterhin,
 auch wenn YouTube die alten Versionen aushebelt
 
 ---
 
-### 14. Besserer Fehlerdialog ⭐⭐⭐
+### 15. Besserer Fehlerdialog ⭐⭐⭐
 
 **Features:**
 - yt-dlp-Fehlermeldungen parsen (statt nur Exit-Code)
@@ -700,7 +751,7 @@ auch wenn YouTube die alten Versionen aushebelt
 
 ---
 
-### 15. Toast-Benachrichtigungen (Fertig-Meldung) ⭐⭐⭐
+### 16. Toast-Benachrichtigungen (Fertig-Meldung) ⭐⭐⭐
 
 **Zweck:** Besondere Bedeutung bei **vielen/langerlaufenden Downloads** — User kann das GUI
 minimieren oder auslenken und wird benachrichtigt, wenn alles fertig ist.
@@ -725,7 +776,7 @@ minimieren oder auslenken und wird benachrichtigt, wenn alles fertig ist.
   - Alle Werte in `SnugUI.json` (wird beim ersten Start geschrieben)
   - Begründung: Der Nutzer soll sich nicht durch 20 Checkboxen hangeln müssen.
     Eine **GUI-Konfiguration** (Menüpunkt → klassischer Windows-Einstellungsdialog,
-    alle Config-Werte gesammelt) ist als eigene Feature-Idee notiert → Feature 20
+    alle Config-Werte gesammelt) ist als eigene Feature-Idee notiert → Feature 21
 
 **Technik (Reihenfolge = Präferenz):**
 1. **Echte Windows-Toasts via WinRT** (`Windows.UI.Notifications.ToastNotificationManager`,
@@ -750,7 +801,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 16. Drag & Drop (URLs ins GUI ziehen) ⭐⭐
+### 17. Drag & Drop (URLs ins GUI ziehen) ⭐⭐
 
 **Features:**
 - URLs direkt aus Browser in GUI-Fenster ziehen
@@ -765,7 +816,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 17. Weitere Audioformate ⭐⭐
+### 18. Weitere Audioformate ⭐⭐
 
 **Features:**
 - Nicht nur MP3, sondern auch:
@@ -782,7 +833,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 18. Dark Mode / Theme ⭐⭐
+### 19. Dark Mode / Theme ⭐⭐
 
 **Features:**
 - Dunkles Farbschema (aktuell: helles Windows-Standard-Look)
@@ -797,7 +848,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 19. Beispiel-Config-Datei (`SnugUI.example.json`) ⭐⭐
+### 20. Beispiel-Config-Datei (`SnugUI.example.json`) ⭐⭐
 
 **Idee:** Eine Beispieldatei mit allen bekannten Config-Keys und
 Platzhalter-Pfaden (statt echter Nutzer-Pfade) — für Menschen, die das Repo
@@ -824,7 +875,7 @@ Code rekonstruieren muss
 
 ---
 
-### 20. Einstellungs-Dialog (GUI-Konfiguration) ⭐⭐
+### 21. Einstellungs-Dialog (GUI-Konfiguration) ⭐⭐
 
 **Problem:** Neue Features (Clipboard, Toasts, Schnell-Download, …) bringen immer
 mehr Config-Werte mit sich. Aktuell liegen alle in `SnugUI.json` —
@@ -853,7 +904,7 @@ hinterher adaptive Anpassungen bekommen. Voraussetzung: UI-Prototyp gemerged
 Platzhalter „Settings..." / „Check for Updates..." / „About" (vorerst nur
 Optik), und der About-Dialog (Name/Version/Repo-Link) ist schon gebaut.
 Bei Umsetzung wird **dieser vorhandene Punkt erweitert** — kein neues Feature,
-keine zweite Menüleiste. „Check for Updates..." läuft auf Feature 13
+keine zweite Menüleiste. „Check for Updates..." läuft auf Feature 14
 (yt-dlp Self-Update) hinaus.
 
 **Nutzen:** auch Nicht-Techniker kommen an alle Einstellungen; GUI bleibt übersichtlich,
@@ -861,7 +912,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 21. Mehrsprachigkeit (i18n) ⭐⭐
+### 22. Mehrsprachigkeit (i18n) ⭐⭐
 
 **Features:**
 - Aktuell: Nur Deutsch
@@ -883,7 +934,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 22. Parallele Downloads ⭐ (niedrigste Priorität)
+### 23. Parallele Downloads ⭐ (niedrigste Priorität)
 
 **Status:** Bewusst später, da höheres Bot-Detection-Risiko bei YouTube
 
@@ -901,7 +952,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 23. Erweiterter Metadaten-Export ⭐ (Use-Case unklar)
+### 24. Erweiterter Metadaten-Export ⭐ (Use-Case unklar)
 
 **Features:**
 - `--write-info-json` — Metadaten als `.info.json` speichern
@@ -916,7 +967,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 24. Download-Verlauf / Archiv ⭐ (nur zur Übersicht)
+### 25. Download-Verlauf / Archiv ⭐ (nur zur Übersicht)
 
 **Features:**
 - **Nicht** zum Verhindern von Duplikaten (yt-dlp macht das selbst via `--download-archive`)
@@ -931,7 +982,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 25. Filename-Template-Hilfetext ⭐ (muss noch verfeinert werden)
+### 26. Filename-Template-Hilfetext ⭐ (muss noch verfeinert werden)
 
 **Status:** Idee — noch nicht verfeinert, bewusst weit unten einsortiert.
 

@@ -127,6 +127,12 @@ Jede Code-Änderung ist erst „erfolgreich abgeschlossen", wenn **alle** Punkte
   (`## [x.y.z] - Datum`), die gesammelten Punkte werden dort zu einer
   zusammenhängenden Versions-Beschreibung verdichtet; darunter steht wieder
   ein leerer `## [Unreleased]`-Block für die nächste Runde
+- Bei einem Release gehört auch dazu (halb-automatisiert — **der Agent bereitet
+  nur vor, ausgelöst und freigegeben wird ausschließlich vom Nutzer, nie
+  eigenständig**): Versionsnummer in `SnugUI.ps1` hochziehen
+  (`$script:AppVersion`, Schema siehe PLAN.md Feature 2), `README.md`
+  aktualisieren (aktuelle Version + Zusammenfassung der letzten Änderungen aus
+  dem CHANGELOG-Versionseintrag), dann CHANGELOG-Eintrag + Git-Tag
 - Versionierung nach SemVer; kleine Docs-/Repo-Änderungen müssen kein Release
   auslösen, aber im Unreleased-Block dokumentiert sein
 

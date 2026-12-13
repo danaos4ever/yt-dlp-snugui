@@ -302,6 +302,7 @@ abgestimmt und von diesem abgenommen. Die Queue-Abarbeitung ist eine
 ### 11.4 Offene Punkte für den Merge
 
 - Konkrete Preset-Inhalte und Auswahllisten-Werte (Format/Codec/Quality/
-  Resolution) noch nicht definiert → PLAN.md Feature 3 (Config-Integration).
+  Resolution) noch nicht definiert → PLAN.md Feature 4 (Config-Integration).
 - Queue-Simulation → echter yt-dlp-Worker mit Abbruch/Fortsetzung → Feature 1.
-- Menüleisten-Punkte Settings/Update sind reine Platzhalter → Features 20/13.
+- Menüleisten-Punkte Settings/Update sind reine Platzhalter → Features 21/14;
+  Versions-Variable `$script:AppVersion` → PLAN.md Feature 2.

@@ -42,6 +42,15 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 
 ### Geändert
 
+- **Versions-Management als Feature 2 in PLAN.md aufgenommen** (13.12.2026):
+  Drei-Stellen-Schema (MAJOR bleibt 0, bis alle wichtigen Features erledigt
+  sind; MINOR pro Feature; PATCH für Bugfixes), Version als Single Source of
+  Truth in `SnugUI.ps1` (`$script:AppVersion`), Update-Erkennung über GitHub
+  (Releases-API/Git-Tags); README.md nennt beim Release Version +
+  Änderungs-Zusammenfassung — halb-automatisierter DoD-Schritt (Nutzer
+  gibt frei, Agent bereitet nur vor, in `AGENTS.md` → Release-Prozess
+  festgehalten) — Details und offene Punkte im Feature; alte
+  Features 2–25 um eine Position nach unten (jetzt 3–26)
 - **PLAN.md neu sortiert** (13.12.2026, nach Abschluss der UI-Prototyp-Runde):
   Feature 1 = „UI-Prototyp mergen & echte yt-dlp-Anbindung" (nimmt das alte
   Feature „UI-Überarbeitung & Layout-Definition" auf), Feature 2 =
@@ -81,6 +90,7 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 
 - UI-Prototyp mergen & echte yt-dlp-Anbindung (Simulation → echte Worker,
   Pause/Play via Prozess-Kill)
+- Versions-Management (Schema, Speicherort, Update-Erkennung)
 - Test-Infrastruktur & Test-Richtlinien (inkl. GUI-Test-Szenario aus der
   Prototyp-Simulation)
 - Config-Integration: Presets, Default-Konfiguration und Auswahllisten aus
@@ -95,7 +105,7 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 - Drag & Drop, weitere Audioformate, Dark Mode, Einstellungs-Dialog,
   i18n, parallele Downloads, Metadaten-Export, Download-Verlauf
 - Beispiel-Config-Datei (`SnugUI.example.json`) — bewusst erst später, wenn
-  die meisten Config-Keys feststehen (PLAN.md Feature 19)
+  die meisten Config-Keys feststehen (PLAN.md Feature 20)
 
 ## [1.0.0] — 2026-12-06
 
