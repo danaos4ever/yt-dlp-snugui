@@ -146,9 +146,10 @@ Jede Code-Änderung ist erst „erfolgreich abgeschlossen", wenn **alle** Punkte
   Arbeitsabschluss — also nach dem CHANGELOG-Eintrag und dem Push der
   Änderungen (der Nutzer nennt solche Abschlüsse künftig „Releases") — regt der
   Agent den Nutzer kurz an: *Was habe ich heute gelernt und was würde ich beim
-  nächsten Mal besser machen?* Die Antworten des Nutzers werden mitgenommen
-  und dort festgehalten, wo sie hingehören (Erkenntnisse → `Docs/`,
-  Prozess-Änderungen → diese Datei).
+  nächsten Mal besser machen?* Die Antworten des Nutzers landen in
+  `Docs/HUMAN.md` (Tagebuch: Datum + von der KI getragene Tages-
+  Zusammenfassung + persönliche Erkenntnisse des Nutzers; der Agent kann
+  mit gezielten Nachfragen vertiefen). Prozess-Änderungen → diese Datei.
 - Bei Kontextverlust: `Docs/ARCHITEKTUR.md` ist die Wahrheit über den Ist-Zustand,
   `Docs/PLAN.md` über die Pläne. Nicht aus dem Gesprächsgedächtnis rekonstruieren.
 
