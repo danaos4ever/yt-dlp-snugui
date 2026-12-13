@@ -1,10 +1,12 @@
 # Roadmap: yt-dlp-snugui
 
-Stand: 2026-12-08 · **MVP abgeschlossen & vom Nutzer abgenommen** (alle Tests bestanden)
+Stand: 2026-12-13 · **UI-Prototyp erstellt & abgenommen** (eigenständige Datei
+`UI-Prototype.ps1`, Layout nach Scribble); MVP abgeschlossen & abgenommen.
 
-> **➡️ Nächster Schritt: Feature 1 — Test-Infrastruktur (Fundament)**,
-> danach Feature 2 — UI-Überarbeitung & Layout-Definition
-> (GitHub-Anbindung, Verzeichnis-Umbau und Abnahmetest sind erledigt).
+> **➡️ Nächster Schritt: Feature 1 — UI-Prototyp in `SnugUI.ps1` mergen &
+> echte yt-dlp-Anbindung**, danach Feature 2 — Test-Infrastruktur (Fundament),
+> dann Feature 3 — Config-Integration.
+> (GitHub-Anbindung, Verzeichnis-Umbau und Abnahmetest sind erledigt.)
 
 > **Projektname (FINAL, entschieden 2026-12-07): `yt-dlp-snugui`** ✅
 > Verzeichnis/Repo-Name ist festgelegt und das Projektverzeichnis wurde
@@ -18,7 +20,8 @@ Stand: 2026-12-08 · **MVP abgeschlossen & vom Nutzer abgenommen** (alle Tests b
 > **Programm-Dateien (umbenannt 2026-12-08):** einheitliche Kurzbezeichnung
 > `SnugUI` — `SnugUI.ps1`, `SnugUI.bat`, `SnugUI.json`, `SnugUI.log`.
 > Repo-/Ordnername bleibt der längere `yt-dlp-snugui`. Der Fenstertitel im
-> Skript („yt-dlp Download-GUI") kommt erst mit der UI-Überarbeitung (Feature 2).
+> Prototyp lautet bereits „yt-dlp SnugUI" (später mit Versionsnummer); der
+> Merge in `SnugUI.ps1` ist Feature 1.
 
 > Architektur, Ist-Zustand und die Erkenntnisse aus der Umsetzung (inkl. der beiden
 > Fehlerbilder SABR-Formatfehler und PS-5.1-Crash) stehen in **`ARCHITEKTUR.md`** —
@@ -35,29 +38,31 @@ Stand: 2026-12-08 · **MVP abgeschlossen & vom Nutzer abgenommen** (alle Tests b
 
 **Geplante Features** (in der Reihenfolge der Nutzer-Priorität):
 
-1. [Test-Infrastruktur & Test-Richtlinien (Fundament)](#1-test-infrastruktur--test-richtlinien-fundament-)
-2. [UI-Überarbeitung & Layout-Definition](#2-ui-überarbeitung--layout-definition-)
-3. [Clipboard-Monitoring](#3-clipboard-monitoring-)
-4. [Schnell-Download (Quick Download)](#4-schnell-download-quick-download-)
-5. [Thumbnail-Optionen](#5-thumbnail-optionen-)
-6. [Telegram-Import](#6-telegram-import-)
-7. [Binary-Check & Auto-Download beim Start](#7-binary-check--auto-download-beim-start-)
-8. [Kontextmenü (Rechtsklick auf Queue-Einträge)](#8-kontextmenü-rechtsklick-auf-queue-einträge-)
-9. [Clips / Zeitbereiche](#9-clips--zeitbereiche-)
-10. [Kapitel-Splitting](#10-kapitel-splitting-)
-11. [Playlist-Modus](#11-playlist-modus-)
-12. [yt-dlp Self-Update](#12-yt-dlp-self-update-)
-13. [Besserer Fehlerdialog](#13-besserer-fehlerdialog-)
-14. [Toast-Benachrichtigungen (Fertig-Meldung)](#14-toast-benachrichtigungen-fertig-meldung-)
-15. [Drag & Drop (URLs ins GUI ziehen)](#15-drag--drop-urls-ins-gui-ziehen-)
-16. [Weitere Audioformate](#16-weitere-audioformate-)
-17. [Dark Mode / Theme](#17-dark-mode--theme-)
-18. [Beispiel-Config-Datei (`SnugUI.example.json`)](#18-beispiel-config-datei-snuguiexamplejson-)
-19. [Einstellungs-Dialog (GUI-Konfiguration)](#19-einstellungs-dialog-gui-konfiguration-)
-20. [Mehrsprachigkeit (i18n)](#20-mehrsprachigkeit-i18n-)
-21. [Parallele Downloads](#21-parallele-downloads--niedrigste-priorität)
-22. [Erweiterter Metadaten-Export](#22-erweiterter-metadaten-export--use-case-unklar)
-23. [Download-Verlauf / Archiv](#23-download-verlauf--archiv--nur-zur-übersicht)
+1. [UI-Prototyp mergen & echte yt-dlp-Anbindung](#1-ui-prototyp-mergen--echte-yt-dlp-anbindung-)
+2. [Test-Infrastruktur & Test-Richtlinien (Fundament)](#2-test-infrastruktur--test-richtlinien-fundament-)
+3. [Config-Integration (Presets & Defaults aus SnugUI.json)](#3-config-integration-presets--defaults-aus-snuguijson-)
+4. [Clipboard-Monitoring](#4-clipboard-monitoring-)
+5. [Schnell-Download (Quick Download)](#5-schnell-download-quick-download-)
+6. [Thumbnail-Optionen](#6-thumbnail-optionen-)
+7. [Telegram-Import](#7-telegram-import-)
+8. [Binary-Check & Auto-Download beim Start](#8-binary-check--auto-download-beim-start-)
+9. [Kontextmenü (Rechtsklick auf Queue-Einträge)](#9-kontextmenü-rechtsklick-auf-queue-einträge-)
+10. [Clips / Zeitbereiche](#10-clips--zeitbereiche-)
+11. [Kapitel-Splitting](#11-kapitel-splitting-)
+12. [Playlist-Modus](#12-playlist-modus-)
+13. [yt-dlp Self-Update](#13-yt-dlp-self-update-)
+14. [Besserer Fehlerdialog](#14-besserer-fehlerdialog-)
+15. [Toast-Benachrichtigungen (Fertig-Meldung)](#15-toast-benachrichtigungen-fertig-meldung-)
+16. [Drag & Drop (URLs ins GUI ziehen)](#16-drag--drop-urls-ins-gui-ziehen-)
+17. [Weitere Audioformate](#17-weitere-audioformate-)
+18. [Dark Mode / Theme](#18-dark-mode--theme-)
+19. [Beispiel-Config-Datei (`SnugUI.example.json`)](#19-beispiel-config-datei-snuguiexamplejson-)
+20. [Einstellungs-Dialog (GUI-Konfiguration)](#20-einstellungs-dialog-gui-konfiguration-)
+21. [Mehrsprachigkeit (i18n)](#21-mehrsprachigkeit-i18n-)
+22. [Parallele Downloads](#22-parallele-downloads--niedrigste-priorität)
+23. [Erweiterter Metadaten-Export](#23-erweiterter-metadaten-export--use-case-unklar)
+24. [Download-Verlauf / Archiv](#24-download-verlauf--archiv--nur-zur-übersicht)
+25. [Filename-Template-Hilfetext](#25-filename-template-hilfetext--muss-noch-verfeinert-werden)
 
 ---
 
@@ -86,10 +91,66 @@ soll sich an die **ARCHITEKTUR.md** halten — insbesondere an die GUI-Layout-De
 
 ---
 
-### 1. Test-Infrastruktur & Test-Richtlinien (Fundament) ⭐⭐⭐⭐⭐
+### 1. UI-Prototyp mergen & echte yt-dlp-Anbindung ⭐⭐⭐⭐⭐
 
-**Status:** MUSS VOR den UI-Anpassungen stehen — Stabilitäts-Fundament für alle
-weiteren Features
+**Status:** Prototyp steht fertig in `UI-Prototype.ps1` (eigenständig, noch nicht
+committet), Layout nach Scribble `Docs/snugUI-2026-12-13-1418.png`; in mehreren
+Nutzer-Runden abgenommen. Nimmt das alte Feature „UI-Überarbeitung &
+Layout-Definition" auf — das Layout ist nun durch den Prototyp definiert.
+
+**Aufgabe:**
+- `UI-Prototype.ps1` in `SnugUI.ps1` mergen (Umgang mit der Prototyp-Datei
+  danach mit dem Nutzer absprechen)
+- Timer-Simulation durch echte yt-dlp-Verarbeitung ersetzen: Queue-Worker
+  arbeitet die Einträge der Reihe ab, holt sich nach jedem abgeschlossenen
+  Job die Queue neu (sie kann also während des Laufs erweitert werden) und
+  entfernt erfolgreiche Einträge (keine Doppel-Downloads)
+- Pause/Play: Pause bricht den laufenden yt-dlp-Prozess an der Stelle ab
+  (Prozess-Kill), der Auftrag bleibt in der Queue (Status „waiting") und die
+  Queue ist wieder bearbeitbar; Fortsetzung arbeitet weiter. Abgebrochene
+  Dateien liegen als `.part` vor und werden beim nächsten Lauf fortgesetzt.
+- ✕ ohne Auswahl → Rückfrage-Dialog „Remove all entries from the queue?"
+
+**Im Prototyp bereits umgesetzt (Akzeptanzkriterien für den Merge):**
+- Menüzeile (Settings... / Check for Updates... / About — vorerst reine
+  Optik; About-Dialog mit Name/Version/Repo-Link existiert schon), Tabs
+  SINGLE/BATCH, URL-Eingabefeld bzw. URL-Liste mit Import („From File";
+  „From Telegram" platziert, aber deaktiviert), Radio „Download as:
+  Video and Audio / Only Audio" (blendet den VIDEO-Config-Bereich aus)
+- Toggle SHOW CONFIG / HIDE CONFIG blendet den Konfigurationsbereich
+  (VIDEO / AUDIO mit Preset+Format+Codec+Quality+Solution bzw. Preset+Format+
+  Quality, SELECT SEGMENT, SAVE AS mit Directory/Naming/Filename + ?-Button
+  für yt-dlp-Namens-Templates) ein/aus; Preset-Wahl füllt die Felder darunter,
+  Nutzer kann danach individuell nachjustieren
+- DOWNLOAD reiht nur ein und startet die Verarbeitung nur wenn keine läuft;
+  Eingabefeld wird danach geleert; Button nur aktiv bei gefüllter Eingabe
+- Fenster: Default 770×650, `MinimumSize` 455×650; Config-Felder skalieren
+  nie über die Breite „Filename-Feld + ?-Button"; Fortschrittsbalken mit
+  fester Höhe ganz unten
+- Naming „Custom": Filename bleibt über Tab-/Moduswechsel hinweg unverändert,
+  solange Naming nicht gewechselt wird
+
+**Akzeptanzkriterium (gilt für ALLE künftigen UI-Änderungen):**
+- **GUI-Elemente dürfen niemals beim Verkleinern, Maximieren/Wiederherstellen oder
+  erneuten Anzeigen der GUI ausgeblendet, abgeschnitten oder überlagert werden**
+- Test bei jeder UI-Änderung: Fenster auf **Mindestgröße** verkleinern, maximieren,
+  wiederherstellen — alle Bedienelemente müssen sichtbar und erreichbar bleiben
+- Vermeidung: Docking/Anchor/AutoSize statt fester Koordinaten; keine Überlappung
+  von Panels; mindestens eine dokumentierte **Mindestfenstergröße** (`MinimumSize`)
+
+**GUI-Labor (Erkenntnis aus Session 2026-12-09/10):** Für die UI-Auswahl existiert
+`p2.ps1` im Projekt-Root — eine Element-Schau mit 7 Tabs (Basis, Listen+Werte,
+Menüs+Tray, Layout, Sonstige, Browser, ImageList). Es wird **nicht committet**
+(Ausschluss via `.git/info/exclude`). Der Nutzer will einzelne Tabs/Elemente daraus
+später in die finale Anwendung übernehmen — die Auswahl steht noch aus.
+
+---
+
+### 2. Test-Infrastruktur & Test-Richtlinien (Fundament) ⭐⭐⭐⭐⭐
+
+**Status:** Direkt nach dem Merge (Feature 1) — Stabilitäts-Fundament für alle
+weiteren Features. Die UI-Arbeit lief bewusst vorgelagert im separaten
+Prototyp; die Tests kommen, bevor weitere Features auf `SnugUI.ps1` treffen.
 
 **Warum zuerst:** Das Projekt wird über viele Sessions hinweg (teils KI-gestützt)
 weiterentwickelt. Ohne Tests kann jede Änderung unabsichtlich kaputt machen, was
@@ -139,7 +200,11 @@ yt-dlp-snugui\
 - **UI-Verhalten** (Layout, keine verdeckten Elemente, Mindestgröße) ist in PS 5.1
   schwer zu automatisieren → **manuelle Checkliste** als Ergänzung:
   `tests\UI-Checkliste.md` (Fenster verkleinern/maximieren, alle Buttons sichtbar, …
-  — inkl. Akzeptanzkriterium aus Feature 2)
+  — inkl. Akzeptanzkriterium aus Feature 1)
+- **GUI-Test-Szenario aus der Prototyp-Simulation** übernehmen: Die
+  Queue-Verarbeitung im UI-Prototyp ist eine Timer-Simulation (Hinzufügen,
+  Abarbeiten, Pause/Fortsetzen, Leeren). Dieses Simulations-Szenario soll
+  fester Teil der GUI-Tests werden (Nutzer-Wunsch, 13.12.2026)
 - Tests sind **Doku**: sie zeigen jeder künftigen Session (Mensch oder KI), welches
   Verhalten garantiert ist
 
@@ -147,48 +212,36 @@ yt-dlp-snugui\
 
 ---
 
-### 2. UI-Überarbeitung & Layout-Definition ⭐⭐⭐⭐⭐
+### 3. Config-Integration (Presets & Defaults aus SnugUI.json) ⭐⭐⭐⭐⭐
 
-**Status:** GRUNDLEGEND für alle weiteren Features
+**Status:** Nach der Test-Infrastruktur (Feature 2) — kommt nach dem Merge.
+
+**Warum:** Der UI-Prototyp hat alle Auswahlfelder (Preset, Format, Codec,
+Quality, Solution, Naming …), aber noch statische Inhalte. Die Werte sollen
+aus `SnugUI.json` kommen, damit Nutzer/Preset-Definitionen ohne Code-Änderung
+anpassbar sind.
 
 **Aufgabe:**
-- Grundsätzliches Definieren, welche GUI-Teile wo platziert werden sollen
-- Dokumentation in **ARCHITEKTUR.md** (Abschnitt "GUI-Layout-Definition")
-- Bei jeder Feature-Planung: **Abfrage** — "Wie beeinflusst das Feature das GUI-Aussehen?"
-- Layout-Regeln sollten konsistent bleiben (Radio-Buttons für Modi, Dropdowns für Optionen, etc.)
-- **Der Fortschrittsbalken soll immer ganz unten im Fenster zu sehen sein** —
-  nie irgendwo in der Mitte; er ist das letzte Element der Aktionszeile und
-  bleibt beim Verkleinern/Erweitern unten verankert (Docking/Anchor)
+- **Presets** definieren und aus der Config laden: pro Modus eine
+  Vorkonfiguration — bei Video aus Format + Codec + Qualitätsstufe +
+  maximaler Auflösung, bei Audio nur Format + Quality
+- **Default-Preset:** wird immer gewählt, wenn ohne explizite Preset-Auswahl
+  auf DOWNLOAD geklickt wird; auch dieses Default kann per Config definiert
+  werden
+- Preset-Wahl füllt die darunterliegenden Auswahlfelder automatisch; der
+  Nutzer kann danach individuell nachjustieren (z.B. Preset „High" +
+  niedrigere Auflösung, aber Quality 90)
+- **Auswahllisten** (welche Formate/Codecs/Qualitäten/Auflösungen angeboten
+  werden) mitdefinieren — konkrete Werte noch offen (Refinement mit Nutzer)
+- Bestehende Config-Mechanik von `SnugUI.ps1` (Defaults beim ersten Start,
+  vorwärtskompatibel) wiederverwenden
 
-**Bekannter Fehler (beim Start):**
-- Die Schaltfläche **„Liste leeren"** (rechter Button-Stack neben der Queue-Liste) wird
-  beim Start von der darunterliegenden Aktionszeile („Download starten" / „Stopp" /
-  „Fertige entfernen" / Fortschrittsbalken) **verdeckt** — siehe Screenshot vom 06.12.2026
-- Vermutliche Ursache: `$queueButtons` (FlowLayoutPanel, `AutoSize`/`GrowAndShrink`)
-  wird vom TableLayoutPanel nicht genug Höhe zugeteilt; die dritte Schaltfläche
-  („Liste leeren") fällt aus dem Sichtbereich / wird übermalt (Yt-dlp-gui.ps1 ~Z. 427–446
-  und ~Z. 450–469)
-- Fix zusammen mit der UI-Überarbeitung einbauen (Layout neu aufsetzen → Fehler verschwindet mit)
-
-**Allgemeines Akzeptanzkriterium (gilt für ALLE künftigen UI-Änderungen):**
-- **GUI-Elemente dürfen niemals beim Verkleinern, Maximieren/Wiederherstellen oder
-  erneuten Anzeigen der GUI ausgeblendet, abgeschnitten oder überlagert werden**
-- Test bei jeder UI-Änderung: Fenster auf **Mindestgröße** verkleinern, maximieren,
-  wiederherstellen — alle Bedienelemente müssen sichtbar und erreichbar bleiben
-- Vermeidung: Docking/Anchor/AutoSize statt fester Koordinaten; keine Überlappung
-  von Panels; mindestens eine dokumentierte **Mindestfenstergröße** (`MinimumSize`)
-
-**Vorteil:** Verhindert UI-Chaos bei weiteren Erweiterungen; alle Entwickler wissen, wo was hingehört.
-
-**GUI-Labor (Erkenntnis aus Session 2026-12-09/10):** Für die UI-Auswahl existiert
-`p2.ps1` im Projekt-Root — eine Element-Schau mit 7 Tabs (Basis, Listen+Werte,
-Menüs+Tray, Layout, Sonstige, Browser, ImageList). Es wird **nicht committet**
-(Ausschluss via `.git/info/exclude`). Der Nutzer will einzelne Tabs/Elemente daraus
-später in die finale Anwendung übernehmen — die Auswahl steht noch aus.
+**Abhängigkeit:** UI-Prototyp gemerged (Feature 1); Test-Infrastruktur
+(Feature 2) für die Config-Round-Trip-Tests
 
 ---
 
-### 3. Clipboard-Monitoring ⭐⭐⭐⭐⭐
+### 4. Clipboard-Monitoring ⭐⭐⭐⭐⭐
 
 **Status:** Hohe Priorität — verbessert den Workflow erheblich
 
@@ -230,7 +283,7 @@ später in die finale Anwendung übernehmen — die Auswahl steht noch aus.
 **Wichtige UX-Überlegungen:**
 - ✅ **`?t=`-Parameter auswerten:** Enthält die Clipboard-URL eine YouTube-Zeitmarke
   (`?t=442`), wird sie beim Übernehmen automatisch als Clip-Startzeit („von")
-  übernommen — Details in Feature 9 (Clips / Zeitbereiche)
+  übernommen — Details in Feature 10 (Clips / Zeitbereiche)
 - ✅ **Nicht automatisch zur Queue hinzufügen** — Nutzer behält Kontrolle
 - ✅ URL landet **oben im Textfeld** — kann noch bearbeitet/gelöscht werden
 - ✅ Dialog ist **modal** — Fokus auf die Entscheidung
@@ -245,7 +298,7 @@ später in die finale Anwendung übernehmen — die Auswahl steht noch aus.
 
 ---
 
-### 4. Schnell-Download (Quick Download) ⭐⭐⭐⭐⭐
+### 5. Schnell-Download (Quick Download) ⭐⭐⭐⭐⭐
 
 **Status:** Essentiell für geschmeidiges Arbeiten mit dem Tool
 
@@ -299,7 +352,7 @@ Aktueller Workflow für **eine einzelne Datei:**
 
 **Aufwand:** **XS** — nur UI-Logik, ca. 20–30 Zeilen PowerShell
 
-**Abhängigkeit:** Keine (kann sofort nach UI-Überarbeitung gebaut werden)
+**Abhängigkeit:** Keine (kann nach dem UI-Merge, Feature 1, gebaut werden)
 
 **Nutzen:**
 - **Maximaler Komfort:** URL einfügen → 1 Klick → sofortiger Download
@@ -308,7 +361,7 @@ Aktueller Workflow für **eine einzelne Datei:**
 
 ---
 
-### 5. Thumbnail-Optionen ⭐⭐⭐⭐
+### 6. Thumbnail-Optionen ⭐⭐⭐⭐
 
 **Features:**
 - `--write-thumbnail` — Thumbnail als separate Bilddatei speichern
@@ -323,11 +376,13 @@ Aktueller Workflow für **eine einzelne Datei:**
 
 ---
 
-### 6. Telegram-Import ⭐⭐⭐
+### 7. Telegram-Import ⭐⭐⭐
 
 **Status:** Idee / Recherche — der Nutzer recherchiert noch den Telegram-Zugang
 aus PowerShell heraus („DLL-Magie"). Technische Details erst bei der
 Umsetzung verfeinern (Refinement vor Umsetzung).
+Im UI-Prototyp ist der Button „From Telegram" bereits platziert (deaktiviert)
+— bei Umsetzung nur diesen vorhandenen Punkt erweitern, keinen neuen anlegen.
 
 **Idee (vom Nutzer, 2026-12-10):** Unterwegs interessante YouTube-Videos über
 Telegram sammeln — laut Recherche in einem **privaten Kanal** (z.B. „YouTube
@@ -438,17 +493,17 @@ lesen, nie loggen, nie committen; Ausschluss über `.gitignore` aufnehmen.
 - Der Import muss bereits heruntergeladene Videos überspringen können
 - Quelle noch offen: yt-dlp `--download-archive` (Dedupe ist für yt-dlp
   eigentlich schon dabei) vs. eigene Verlaufs-Datei (Nutzer-Wunsch: „Verlauf.log")
-- Siehe auch **Feature 23** (Download-Verlauf / Archiv)
+- Siehe auch **Feature 24** (Download-Verlauf / Archiv)
 
 **Verknüpfungen:**
 - Der Import fließt in die bestehende Queue-Infrastruktur
-- Falls GUI-Tab fürs Setup: Passung zur UI-Überarbeitung (Feature 2) prüfen
+- Falls GUI-Tab fürs Setup: Passung zum gemergten UI (Feature 1) prüfen
 
 **Aufwand:** Noch nicht bewertbar, solange der Telegram-Zugangsweg offen ist
 
 ---
 
-### 7. Binary-Check & Auto-Download beim Start ⭐⭐⭐⭐
+### 8. Binary-Check & Auto-Download beim Start ⭐⭐⭐⭐
 
 **Problem:** Das PowerShell-Skript ist nur die „Fassade" — die eigentliche Arbeit
 macht `yt-dlp.exe` plus die Helper (`ffmpeg.exe`, `ffprobe.exe`, `deno.exe`).
@@ -485,7 +540,7 @@ bekommen?" nicht selbsterklärend.
 - **Zips entpacken** (ffmpeg/deno kommen als .zip): `Expand-Archive` (in 5.1 verfügbar)
 
 **Verknüpfung zu anderen Features:**
-- **Feature 12 (yt-dlp Self-Update):** gleiche Start-Prüfstelle und Infrastruktur
+- **Feature 13 (yt-dlp Self-Update):** gleiche Start-Prüfstelle und Infrastruktur
   (Download + Fortschritt) — einmal bauen, doppelt nutzen
 - **Git-Qualitätsziel:** weil die Binaries nicht ins Repo gehören, ist genau dieser
   Auto-Download der „Setup"-Ersatz — kein separates `setup.ps1` nötig
@@ -502,7 +557,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
 
 ---
 
-### 8. Kontextmenü (Rechtsklick auf Queue-Einträge) ⭐⭐⭐⭐
+### 9. Kontextmenü (Rechtsklick auf Queue-Einträge) ⭐⭐⭐⭐
 
 **Features:**
 - `URL kopieren`
@@ -519,7 +574,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
 
 ---
 
-### 9. Clips / Zeitbereiche ⭐⭐⭐⭐
+### 10. Clips / Zeitbereiche ⭐⭐⭐⭐
 
 **Features:**
 - Download von Zeitbereichen statt ganzer Dateien
@@ -537,7 +592,7 @@ Fortschritts-Infrastruktur wird aber für Self-Update wiederverwendet)
   - Kurz-Links: `https://youtu.be/XXXX?t=442`
   - Watch-URLs (auch als Teil einer Playlist): `...&t=442` — der `t`-Parameter
     steht immer, egal ob additional Parameters wie `list=` dabei sind
-- **Regel:** Beim Einfügen einer Clipboard-URL (Feature 3) wird `t=<Sekunden>`
+- **Regel:** Beim Einfügen einer Clipboard-URL (Feature 4) wird `t=<Sekunden>`
   geparst und **automatisch als Startzeit („von") besetzt**; die Clip-Checkbox
   **„Nur Clip herunterladen" wird immer schon aktiv gesetzt** — der Nutzer kann
   sie nur wieder abwählen, wenn er doch den ganzen Tag will
@@ -553,7 +608,7 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 10. Kapitel-Splitting ⭐⭐⭐⭐
+### 11. Kapitel-Splitting ⭐⭐⭐⭐
 
 **Features:**
 - `--split-chapters` — Video in einzelne Kapitel-Dateien aufteilen
@@ -567,7 +622,7 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 11. Playlist-Modus ⭐⭐⭐
+### 12. Playlist-Modus ⭐⭐⭐
 
 **Features:**
 - Automatische Playlist-Erkennung
@@ -586,11 +641,11 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 
 ---
 
-### 12. yt-dlp Self-Update ⭐⭐⭐
+### 13. yt-dlp Self-Update ⭐⭐⭐
 
 **Features:**
 - Button "yt-dlp aktualisieren" → `yt-dlp -U` ausführen
-- **Start-Prüfung (gleiches Scan-Fenster wie Feature 7 Binary-Check):** Beim GUI-Start
+- **Start-Prüfung (gleiches Scan-Fenster wie Feature 8 Binary-Check):** Beim GUI-Start
   wird mitgeprüft, ob die `yt-dlp.exe` älter als X Tage ist (Config-Wert
   `ytDlpUpdateCheckDays`, Default 30) bzw. ob eine neuere Version verfügbar ist
 - **Versionsabgleich gegen GitHub** (zuverlässiger als nur Dateialter):
@@ -612,20 +667,20 @@ Copy-from-YouTube-Clip → GUI → Startzeit ist schon gesetzt
 - Statusmeldung "Aktuellste Version" / "Update verfügbar (v2026.11.23 → v2026.12.06)"
 
 **Technik / Verknüpfungen:**
-- Download + Fortschritts-Dialog: **Infrastruktur aus Feature 7 wiederverwenden**
+- Download + Fortschritts-Dialog: **Infrastruktur aus Feature 8 wiederverwenden**
   (gleiches Start-Prüffenster, gleicher Download-Mechanismus)
 - YouTube bricht regelmäßig wegen yt-dlp-Altern → häufige Updates sind kein
   Nice-to-have, sondern erhalten die Funktionalität
 
 **Aufwand:** S–M (GitHub-Abfrage + Dialog + Config-Keys sind klein; der aufwendige
-Teil — Download mit Fortschritt — kommt aus Feature 7)
+Teil — Download mit Fortschritt — kommt aus Feature 8)
 
 **Nutzen:** Immer aktuelle yt-dlp-Features + Bugfixes; funktioniert weiterhin,
 auch wenn YouTube die alten Versionen aushebelt
 
 ---
 
-### 13. Besserer Fehlerdialog ⭐⭐⭐
+### 14. Besserer Fehlerdialog ⭐⭐⭐
 
 **Features:**
 - yt-dlp-Fehlermeldungen parsen (statt nur Exit-Code)
@@ -645,7 +700,7 @@ auch wenn YouTube die alten Versionen aushebelt
 
 ---
 
-### 14. Toast-Benachrichtigungen (Fertig-Meldung) ⭐⭐⭐
+### 15. Toast-Benachrichtigungen (Fertig-Meldung) ⭐⭐⭐
 
 **Zweck:** Besondere Bedeutung bei **vielen/langerlaufenden Downloads** — User kann das GUI
 minimieren oder auslenken und wird benachrichtigt, wenn alles fertig ist.
@@ -670,7 +725,7 @@ minimieren oder auslenken und wird benachrichtigt, wenn alles fertig ist.
   - Alle Werte in `SnugUI.json` (wird beim ersten Start geschrieben)
   - Begründung: Der Nutzer soll sich nicht durch 20 Checkboxen hangeln müssen.
     Eine **GUI-Konfiguration** (Menüpunkt → klassischer Windows-Einstellungsdialog,
-    alle Config-Werte gesammelt) ist als eigene Feature-Idee notiert → Feature 19
+    alle Config-Werte gesammelt) ist als eigene Feature-Idee notiert → Feature 20
 
 **Technik (Reihenfolge = Präferenz):**
 1. **Echte Windows-Toasts via WinRT** (`Windows.UI.Notifications.ToastNotificationManager`,
@@ -695,7 +750,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 15. Drag & Drop (URLs ins GUI ziehen) ⭐⭐
+### 16. Drag & Drop (URLs ins GUI ziehen) ⭐⭐
 
 **Features:**
 - URLs direkt aus Browser in GUI-Fenster ziehen
@@ -710,7 +765,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 16. Weitere Audioformate ⭐⭐
+### 17. Weitere Audioformate ⭐⭐
 
 **Features:**
 - Nicht nur MP3, sondern auch:
@@ -727,7 +782,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 17. Dark Mode / Theme ⭐⭐
+### 18. Dark Mode / Theme ⭐⭐
 
 **Features:**
 - Dunkles Farbschema (aktuell: helles Windows-Standard-Look)
@@ -742,7 +797,7 @@ Download-Sessions unverzichtbar
 
 ---
 
-### 18. Beispiel-Config-Datei (`SnugUI.example.json`) ⭐⭐
+### 19. Beispiel-Config-Datei (`SnugUI.example.json`) ⭐⭐
 
 **Idee:** Eine Beispieldatei mit allen bekannten Config-Keys und
 Platzhalter-Pfaden (statt echter Nutzer-Pfade) — für Menschen, die das Repo
@@ -769,7 +824,7 @@ Code rekonstruieren muss
 
 ---
 
-### 19. Einstellungs-Dialog (GUI-Konfiguration) ⭐⭐
+### 20. Einstellungs-Dialog (GUI-Konfiguration) ⭐⭐
 
 **Problem:** Neue Features (Clipboard, Toasts, Schnell-Download, …) bringen immer
 mehr Config-Werte mit sich. Aktuell liegen alle in `SnugUI.json` —
@@ -791,15 +846,22 @@ nur ein bequemer Editor darauf. Wer die JSON-Datei von Hand anfasst, verliert ni
 **Abhängigkeit / Timing:** Erst bauen, wenn der Großteil der optionen-haltigen
 Features (Clipboard, Toasts, Schnell-Download, …) umgesetzt ist — dann muss der
 Dialog **nur einmal** alle Config-Werte abdecken und kann nicht jedes neue Feature
-hinterher adaptive Anpassungen bekommen. Voraussetzung: nach der UI-Überarbeitung
-(Feature 2), damit er ins neue Layout passt
+hinterher adaptive Anpassungen bekommen. Voraussetzung: UI-Prototyp gemerged
+(Feature 1), damit er ins neue Layout passt.
+
+**Aus dem UI-Prototyp (13.12.2026):** Die Menüleiste enthält bereits die
+Platzhalter „Settings..." / „Check for Updates..." / „About" (vorerst nur
+Optik), und der About-Dialog (Name/Version/Repo-Link) ist schon gebaut.
+Bei Umsetzung wird **dieser vorhandene Punkt erweitert** — kein neues Feature,
+keine zweite Menüleiste. „Check for Updates..." läuft auf Feature 13
+(yt-dlp Self-Update) hinaus.
 
 **Nutzen:** auch Nicht-Techniker kommen an alle Einstellungen; GUI bleibt übersichtlich,
 weil alles hinter einem Button liegt
 
 ---
 
-### 20. Mehrsprachigkeit (i18n) ⭐⭐
+### 21. Mehrsprachigkeit (i18n) ⭐⭐
 
 **Features:**
 - Aktuell: Nur Deutsch
@@ -821,7 +883,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 21. Parallele Downloads ⭐ (niedrigste Priorität)
+### 22. Parallele Downloads ⭐ (niedrigste Priorität)
 
 **Status:** Bewusst später, da höheres Bot-Detection-Risiko bei YouTube
 
@@ -839,7 +901,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 22. Erweiterter Metadaten-Export ⭐ (Use-Case unklar)
+### 23. Erweiterter Metadaten-Export ⭐ (Use-Case unklar)
 
 **Features:**
 - `--write-info-json` — Metadaten als `.info.json` speichern
@@ -854,7 +916,7 @@ weil alles hinter einem Button liegt
 
 ---
 
-### 23. Download-Verlauf / Archiv ⭐ (nur zur Übersicht)
+### 24. Download-Verlauf / Archiv ⭐ (nur zur Übersicht)
 
 **Features:**
 - **Nicht** zum Verhindern von Duplikaten (yt-dlp macht das selbst via `--download-archive`)
@@ -866,6 +928,21 @@ weil alles hinter einem Button liegt
 - Filter nach Datum, Modus (Audio/Video), etc.
 
 **Nutzen:** Übersichtliche Historie, Statistik ("Wie viele GB pro Monat?")
+
+---
+
+### 25. Filename-Template-Hilfetext ⭐ (muss noch verfeinert werden)
+
+**Status:** Idee — noch nicht verfeinert, bewusst weit unten einsortiert.
+
+**Idee:** Im Config-Bereich (SAVE AS → Filename, nur bei Naming „Custom"
+editierbar) einen Hilfetext einblenden, der die yt-dlp-Output-Template-Logik
+(`%(title)s`, `%(upload_date)s` …) erklärt — vielleicht als einblendbarer
+Hinweis beim Fokussieren des Feldes. Die ?-Button-Template-Auswahl gibt es
+im Prototyp schon; dieser Punkt wäre nur die ergänzende Erklärung.
+
+**Offen:** Wo eingeblendet (ToolTip? Live-Label? Dialog?), welcher Umfang der
+Template-Liste, Deutsch/Englisch.
 
 ---
 

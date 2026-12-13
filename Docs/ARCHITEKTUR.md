@@ -49,6 +49,11 @@ angezeigt — nur das Datei-*Alter* wird geprüft und farbcodiert angezeigt
 
 ## 2. GUI-Aufbau (Fenster „yt-dlp Download-GUI")
 
+> **Hinweis (13.12.2026):** Das unten beschriebene Layout ist der Ist-Stand von
+> `SnugUI.ps1`. Der neu erstellte UI-Prototyp (`UI-Prototype.ps1`)weicht bewusst ab
+> und wird erst beim Merge übernommen — Aufbau, Design-Entscheidungen und
+> Nutzer-Anforderungen an die neue UI stehen in **Abschnitt 11**.
+
 Von oben nach unten:
 
 1. **Modus** — Radio: `Audio (MP3)` / `Video`
@@ -205,3 +210,98 @@ hat sich `https://www.youtube.com/watch?v=i7XdavaN-k8` (~280 KB) bewährt.
 
 Kein yt-dlp-Self-Update, kein Download-Verlauf/Archiv, keine Benachrichtigungen,
 kein Drag&Drop, keine Mehrsprachigkeit, keine parallelen Downloads.
+
+## 11. UI-Prototyp (13.12.2026) — Aufbau, Design-Entscheidungen & Nutzer-Anforderungen
+
+Der Prototyp liegt als eigenständige Datei `UI-Prototype.ps1` im Root (noch nicht
+gemergt, wird nicht committet). Er wurde ausgehend von der Scribble-Zeichnung
+`Docs/snugUI-2026-12-13-1418.png` in mehreren Feinschliff-Runden mit dem Nutzer
+abgestimmt und von diesem abgenommen. Die Queue-Abarbeitung ist eine
+**Simulation** — der echte yt-dlp-Worker kommt beim Merge (PLAN.md Feature 1).
+
+### 11.1 Aufbau (von oben nach unten)
+
+1. **Menüleiste** — `Settings...` / `Check for Updates...` / `About` (Platzhalter,
+   reine Optik; About-Dialog ist bereits gebaut: Name, GitHub-Link, Version)
+2. **Tabs `SINGLE` / `BATCH`** — SINGLE: URL-Eingabefeld (größere Schrift,
+   Height ~25 px); BATCH: multiline-Textbox mit Innenabstand; `Import:`-Zeile
+   mit `From Telegram` (deaktiviert, bis Feature umgesetzt) und `From File`
+   (öffnet denselben Datei-Dialog wie SAVE AS → Directory)
+3. **`Download as:`** — Radio `Video and Audio` / `Only Audio`; `Only Audio`
+   blendet den VIDEO-Bereich der Konfiguration aus (Bereiche rutschen nach oben)
+4. **Konfigurations-Umschalter** — Beschreibungstext links, Toggle-Button
+   rechts: `SHOW CONFIG` ↔ `HIDE CONFIG`
+5. **Konfigurationsbereich** (eingeklappt/ausgeklappt, s. 11.2) —
+   VIDEO / AUDIO / SELECT SEGMENT / SAVE AS
+6. **DOWNLOAD**-Button — rechtsbündig, Beschreibungstext links davon
+7. **PROCESSING QUEUE** — ListView mit Spalten `#` / `Source` (40 %) /
+   `Status` (fest 85 px) / `Settings` (Rest: Modus + gewählte Werte + Segment,
+   kein Pfad/Dateiname); Buttons `↑` `↓` `✕` und darunter Play/Pause `▶`/`⏸`
+8. **LIVE VIEW** — schwarz hinterlegtes Terminal-Feld (Consolas), auto-scrollend
+9. **Fortschrittsbalken** — ganz unten, volle Fensterbreite, **feste Höhe**
+
+### 11.2 Design-Entscheidungen (vom Nutzer vorgegeben bzw. agreed)
+
+- **Sprache:** Die gesamte UI ist vorerst **englisch** (kann sich später ändern).
+- **Kompaktheit:** Fenster standardmäßig **770×650**, Mindestgröße
+  **455×650** (`MinimumSize`) — darunter darf das Fenster nie werden, damit
+  keine Elemente ineinander rutschen, abgeschnitten oder unleserlich werden.
+  Die Mindesthöhe wurde bewusst um 10 px über der Queue-Höhe gewählt.
+- **Responsives Layout:** Alle Bereiche nutzen immer die **volle Fensterbreite**
+  (keine grauen Ränder neben Elementen); Texte linksbündig, Textfelder wachsen
+  mit der Fensterbreite mit. Höhe: LIVE VIEW und Queue wachsen beim
+  Vergrößern — auch wenn der Konfigurationsbereich ausgeklappt ist.
+- **Fokus durch Verdecken:** Die erweiterte Konfiguration ist **standardmäßig
+  ausgeblendet**; so bleibt die UI übersichtlich. Der Toggle-Button liegt
+  unterhalb der Tabs und ist damit unabhängig von der Konfiguration sichtbar.
+- **Zugehörigkeit sichtbar machen:** Der ausgeklappte Konfigurationsbereich
+  liegt **zwischen** dem SHOW/HIDE-CONFIG-Button und dem DOWNLOAD-Button und
+  hat denselben warmen Farbton wie der Button — Button und Bereich lesen sich
+  als Einheit. Der `Select`-Button in SAVE AS behält die Standard-Grautöne eines Buttons.
+- **Einheitliche Labels:** In VIDEO, AUDIO, SELECT SEGMENT und SAVE AS haben
+  die Feld-Labels alle dieselbe feste Breite; die Eingabe-/Auswahlfelder
+  beginnen alle an derselben X-Position.
+- **Breiten-Cap:** Die Dropdowns im Konfigurationsbereich werden nie breiter
+  als das Filename-Feld + `?`-Button; auch `Directory` + `Select` halten sich
+  an diese Maximalbreite (nur das Textfeld wächst, der Button bleibt fix).
+- **Titel:** Fenstertitel `yt-dlp SnugUI` (+ später Versionsnummer aus
+  `$script:AppVersion`, ganz oben im Skript definiert).
+- **Beschriftungen:** Bereichs-Titel komplett Großbuchstaben; Erklärtexte über
+  Listen immer **eine Zeile** auf voller Breite; Buttons mittig beschriftet,
+  DOWNLOAD/SHOW-HIDE-CONFIG-Reihen: Text links, Button rechtsbündig.
+- **Config-Bereiche:** VIDEO (Preset/Format/Codec/Quality/Resolution),
+  AUDIO (Preset/Format/Quality), SELECT SEGMENT (From/To mit festen
+  H/M/S-Spinnern, untereinander), SAVE AS (Directory, Naming
+  `Simple/Channel/Date/Custom`, Filename-Feld nur bei `Custom` editierbar).
+  Preset-Auswahl füllt die Felder darunter vor; Nutzer kann danach einzeln
+  nachjustieren (Preset „High" + niedrigere Auflösung ist legitim).
+- **Filename-Stabilität:** Solange `Naming = Custom` ist, bleibt das
+  Filename-Feld bei Tab-/Moduswechsel (SINGLE↔BATCH, Video↔Audio) **unverändert**.
+  Im BATCH-Modus bleibt das Feld frei (kein Vorschlagsname möglich).
+  Der `?`-Button neben dem Filename-Feld öffnet einen festen Dialog mit allen
+  yt-dlp-Naming-Patterns (Klick fügt das Pattern ans Ende des Feldes an).
+
+### 11.3 Queue- & Download-Logik (im Prototyp simuliert)
+
+- **DOWNLOAD-Button** ist nur aktiv, wenn bei SINGLE eine URL im Eingabefeld
+  oder bei BATCH mindestens eine URL in der Textbox steht. Klick: Einträge ans
+  Ende der Queue, Eingabefeld/Textbox **leeren**, Button deaktivieren.
+- **Queue ist während des Laufs erweiterbar** — neue URLs können jederzeit
+  wieder importiert/eingegeben und per DOWNLOAD angehängt werden. Der Worker
+  holt sich nach jedem abgeschlossenen Download den aktuellen Listenstand;
+  erfolgreiche Einträge werden aus der Queue entfernt (kein Doppel-Download).
+- **Play/Pause-Button** (▶/⏸): ohne Queeneinträge deaktiviert mit ▶; während
+  des Laufs aktiv mit ⏸. Pause unterbricht den laufenden yt-dlp-Prozess an
+  der aktuellen Stelle (später per Prozess-Kill; `.part`-Datei ermöglicht
+  Fortsetzung) und setzt den letzten Auftrag auf `waiting` — Nutzer kann die
+  Queue danach umsortieren, löschen oder erweitern.
+- **✕-Button:** ohne Selektion fragt ein YES/NO-Dialog (englisch), ob die
+  **gesamte** Queue geleert werden soll; mit Selektion wird nur der Eintrag
+  entfernt. Neben ↑/↓/✕ ist der Play/Pause-Button die vierte gleich große Taste.
+
+### 11.4 Offene Punkte für den Merge
+
+- Konkrete Preset-Inhalte und Auswahllisten-Werte (Format/Codec/Quality/
+  Resolution) noch nicht definiert → PLAN.md Feature 3 (Config-Integration).
+- Queue-Simulation → echter yt-dlp-Worker mit Abbruch/Fortsetzung → Feature 1.
+- Menüleisten-Punkte Settings/Update sind reine Platzhalter → Features 20/13.

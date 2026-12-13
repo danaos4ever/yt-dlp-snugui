@@ -8,6 +8,27 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 
 ### Hinzugefügt
 
+- **UI-Prototyp erstellt & abgenommen** (13.12.2026): eigenständige Datei
+  `UI-Prototype.ps1` (noch nicht committet), Layout nach Scribble
+  `Docs/snugUI-2026-12-13-1418.png`, in mehreren Nutzer-Runden abgenommen.
+  Das neue UI im Überblick: Menüleiste (Settings... / Check for Updates... /
+  About — vorerst reine Optik), Tabs SINGLE/BATCH, URL-Eingabefeld bzw.
+  URL-Liste mit Import („From File"; „From Telegram" bereits platziert, aber
+  deaktiviert), Radio „Download as: Video and Audio / Only Audio" (blendet
+  den VIDEO-Config-Bereich aus), Toggle „SHOW CONFIG"/„HIDE CONFIG", der den
+  Konfigurationsbereich ein-/ausblendet (VIDEO: Preset/Format/Codec/Quality/
+  Solution; AUDIO: Preset/Format/Quality; SELECT SEGMENT: From/To je H/M/S;
+  SAVE AS: Directory + Naming (Simple/Channel/Date/Custom) + Filename mit
+  ?-Button für einen yt-dlp-Namens-Template-Dialog), DOWNLOAD-Button (reiht
+  URL(s) in die Queue ein und startet die Verarbeitung nur wenn keine läuft),
+  PROCESSING QUEUE (Spalten #/Source/Status/Settings) mit ↑/↓/✕- und einem
+  Play/Pause-Button (▶/⏸; ✕ ohne Auswahl fragt „Remove all entries from the
+  queue?" mit YES/NO ab), LIVE VIEW-Ausgabefenster und Fortschrittsbalken
+  mit fester Höhe, ganz unten verankert. Fenster default 770×650,
+  Mindestgröße 455×650; Config-Felder skalieren nie über die Breite
+  „Filename-Feld + ?-Button". Die Queue-Verarbeitung ist derzeit eine
+  Timed-Simulation — wird beim Merge (PLAN.md Feature 1) durch echte
+  yt-dlp-Aufrufe ersetzt und soll als Test-Szenario übernommen werden.
 - **GitHub-Anbindung** (09.12.2026): Repo `danaos4ever/yt-dlp-snugui` verbunden,
   `.gitignore` angelegt (`cookies.txt`, `bin/`, `Downloads/`, `*.log`,
   `SnugUI.json`), erster Commit gepusht. SSH-Zugriff via neuem Ed25519-Key
@@ -21,6 +42,14 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 
 ### Geändert
 
+- **PLAN.md neu sortiert** (13.12.2026, nach Abschluss der UI-Prototyp-Runde):
+  Feature 1 = „UI-Prototyp mergen & echte yt-dlp-Anbindung" (nimmt das alte
+  Feature „UI-Überarbeitung & Layout-Definition" auf), Feature 2 =
+  Test-Infrastruktur (inkl. GUI-Test-Szenario auf Basis der Prototyp-Simulation),
+  Feature 3 = Config-Integration (Presets & Defaults aus `SnugUI.json`, neu);
+  alte Features 3–23 um eine Position nach unten; neues Feature 25
+  „Filename-Template-Hilfetext" (muss noch verfeinert werden); Inhaltsverzeichnis
+  mitgezogen; Settings-Dialog und Telegram-Import bleiben bestehende Features
 - **Test-Infrastruktur als eigenes Feature 1 in PLAN.md elevated** (09.12.2026):
   Der bisherige „Qualitätsziele"-Block unten wurde zum eigenständigen Feature
   „1. Test-Infrastruktur & Test-Richtlinien (Fundament)"-promoviert und steht
@@ -50,8 +79,12 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 
 ### Geplant (Reihenfolge = Nutzer-Priorität, Details in PLAN.md)
 
-- **Test-Infrastruktur & Test-Richtlinien** (Fundament, VOR der UI-Arbeit)
-- UI-Überarbeitung & Layout-Definition (inkl. Fix: „Liste leeren" wird verdeckt)
+- UI-Prototyp mergen & echte yt-dlp-Anbindung (Simulation → echte Worker,
+  Pause/Play via Prozess-Kill)
+- Test-Infrastruktur & Test-Richtlinien (inkl. GUI-Test-Szenario aus der
+  Prototyp-Simulation)
+- Config-Integration: Presets, Default-Konfiguration und Auswahllisten aus
+  `SnugUI.json`
 - Clipboard-Monitoring mit `?t=`-Clip-Erkennung
 - Schnell-Download (direkt statt Warteschlange)
 - Thumbnail-Optionen (`--embed-thumbnail` / `--write-thumbnail`)
@@ -62,7 +95,7 @@ Alle relevanten Änderungen am Projekt. Format orientiert sich an
 - Drag & Drop, weitere Audioformate, Dark Mode, Einstellungs-Dialog,
   i18n, parallele Downloads, Metadaten-Export, Download-Verlauf
 - Beispiel-Config-Datei (`SnugUI.example.json`) — bewusst erst später, wenn
-  die meisten Config-Keys feststehen (PLAN.md Feature 17)
+  die meisten Config-Keys feststehen (PLAN.md Feature 19)
 
 ## [1.0.0] — 2026-12-06
 

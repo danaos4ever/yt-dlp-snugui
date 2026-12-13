@@ -85,6 +85,21 @@ Reihenfolge (Details + Befehle in `Docs/ARCHITEKTUR.md` Abschnitt 9):
 - UI-Verhalten ist manuell über `tests\UI-Checkliste.md` abzusichern, bis
   Automatisierung möglich ist
 
+## Definition of Done (pro Änderung) — gilt immer, auch für kleine Schritte
+
+Jede Code-Änderung ist erst „erfolgreich abgeschlossen", wenn **alle** Punkte erfüllt sind:
+
+- [ ] BOM-Check (`efbbbf`) bestanden
+- [ ] Syntax-Check via `[System.Management.Automation.PSParser]::Tokenize` ohne Fehler
+- [ ] Kurzer Startlauf (Smoke-Test): Fenster öffnet, keine Fehlermeldungen in der Konsole
+- [ ] **Die Änderung wurde im laufenden Zustand geprüft:** das betroffene UI-Verhalten
+      wurde nach der Änderung tatsächlich ausgelöst (z.B. Toggle klicken, Fenstergröße
+      ändern, Button anklicken) — „Syntax ok" allein genügt nicht
+- [ ] Nur die betroffene(n) Datei(en) angefasst — keine ungefragten Nebeneffekte
+- [ ] Wenn Test-Infrastruktur existiert (`tests\Run-All.ps1`): Tests grün
+- [ ] Fallstricke sofort in `Docs/ARCHITEKTUR.md` nachtragen (nicht aufheben)
+- [ ] Bei Feature-Abschluss zusätzlich: Checkliste „Definition of Done (pro Feature)"
+
 ## Definition of Done (pro Feature)
 
 - [ ] Code in `SnugUI.ps1` + alle 4 Tests bestanden
